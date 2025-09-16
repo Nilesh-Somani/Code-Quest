@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🧙‍♂️ Code Quest | Player Profile</title>
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/profile.css" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <script src="https://kit.fontawesome.com/7a841d6ef4.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="top-bar">
+        <div class="site-title">🧠 Code Quest</div>
+        <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </div>
+
+    <main class="profile-page">
+        <div class="profile-card">
+            <div class="avatar">
+                <i class="fas fa-user-astronaut"></i>
+            </div>
+            <h1>Player Profile</h1>
+            <div class="stats">
+                <p><strong>Email:</strong> <span id="player-email">Loading...</span></p>
+                <p><strong>Language:</strong> <span id="player-lang">Loading...</span></p>
+                <p><strong>Tier Progress:</strong> <span id="player-tier">Loading...</span></p>
+                <p><strong>Difficulty Progress:</strong> <span id="player-diff">Loading...</span></p>
+            </div>
+            <div class="btn-group">
+                <button onclick="window.location.href='/game'">🎮 Continue Game</button>
+                <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="./js/theme.js"></script>
+    <script src="./js/profile.js"></script>
+</body>
+
+</html>

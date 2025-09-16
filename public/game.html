@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Code Quest - Game</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/overlays.css">
+    <link rel="stylesheet" href="./css/spinner.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/utilities.css">
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="overlay active">
+        <div class="overlay-card">
+            <div class="spinner"></div>
+            <div class="loading-text" id="loading-assets-text"></div>
+        </div>
+    </div>
+
+    <!-- Spinner Overlay -->
+    <div id="spinner-overlay" class="overlay active">
+        <div class="overlay-card">
+            <div id="spinner-text"></div>
+        </div>
+    </div>
+
+    <!-- Popup Overlay -->
+    <div id="popup-overlay" class="overlay hidden"></div>
+
+    <!-- Top Navigation -->
+    <div class="top-bar">
+        <div class="site-title">🧠 Code Quest</div>
+        <div class="btn-group">
+            <button id="save-btn">💾 Save</button>
+            <button id="load-btn" class="upload-trigger">📂 Load</button>
+            <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+            <div class="profile-container">
+                <div id="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div id="profile-dropdown" class="hidden">
+                    <a href="/profile"><i class="fas fa-user"></i> Profile</a>
+                    <a id="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Selection Overlay -->
+    <div id="lang-select" class="overlay">
+        <div class="overlay-card">
+            <h2>Select Your Language</h2>
+            <div class="lang-btns">
+                <button class="lang-btn" data-lang="Java">Java</button>
+                <button class="lang-btn" data-lang="Python">Python</button>
+                <button class="lang-btn" data-lang="C/C++">C/C++</button>
+                <button class="lang-btn" data-lang="Web">Web</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game UI -->
+    <div id="game-container">
+        <div id="npc-area">
+            <img id="npc-img" src="" alt="NPC" />
+            <div id="npc-name">Welcome to the Code Quest!</div>
+        </div>
+
+        <!-- Multiple Choice Questions -->
+        <div class="mcq-box">
+            <div class="mcq-header" id="mcq-header">❓ Questions</div>
+            <div id="question-area">
+                <pre id="mcqText" class="code-block"></pre>
+            </div>
+            <div id="options"></div>
+        </div>
+
+        <!-- Puzzle Area -->
+        <div class="puzzle-box hidden" id="puzzle-area">
+            <div class="puzzle-header" id="puzzle-header">🧩 Puzzle</div>
+            <div id="puzzleStory" class="story-text"></div>
+            <ul id="puzzle-list" class="sortable-container"></ul>
+            <button id="puzzle-check">✅ Check Order</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://kit.fontawesome.com/7a841d6ef4.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script src="./js/gameAuth.js"></script>
+    <script src="./js/theme.js"></script>
+    <script src="./js/listener.js"></script>
+    <script src="./js/state.js"></script>
+    <script src="./js/helpers.js"></script>
+    <script src="./js/spinner.js"></script>
+    <script src="./js/popup.js"></script>
+    <script src="./js/loader.js"></script>
+    <script src="./js/mcq.js"></script>
+    <script src="./js/puzzle.js"></script>
+    <script src="./js/round.js"></script>
+    <script src="./js/saveLoad.js"></script>
+</body>
+
+</html>

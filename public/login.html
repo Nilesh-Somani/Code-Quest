@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code Quest - Login/Register</title>
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/login.css">
+</head>
+
+<body>
+    <button id="theme-toggle" class="theme-toggle">🌙</button>
+
+    <div class="container" id="container">
+        <div class="forms-wrapper">
+            <!-- Register Form -->
+            <div class="form-panel" id="register-panel">
+                <h2>Register</h2>
+                <form id="auth-form-register">
+                    <input type="email" name="email" placeholder="Email" required />
+                    <input type="password" name="password" placeholder="Password" required />
+                    <div class="form-buttons-wrapper">
+                        <button type="submit">Register</button>
+                    </div>
+                    <div class="mobile-register-actions">
+                        <p class="mobile-text">Already have an account? Log in to continue your adventure.</p>
+                        <button type="button" class="mobile-toggle" id="switch-to-login">Sign In</button>
+                    </div>
+                    <div id="message-register"></div>
+                </form>
+            </div>
+
+            <!-- Login Form -->
+            <div class="form-panel" id="login-panel">
+                <h2>Login</h2>
+                <form id="auth-form-login">
+                    <input type="email" name="email" placeholder="Email" required />
+                    <input type="password" name="password" placeholder="Password" required />
+                    <div class="form-buttons-wrapper">
+                        <button type="submit">Login</button>
+                    </div>
+                    <div class="mobile-login-actions">
+                        <p class="mobile-text">New to Code Quest? Register now and begin your journey!</p>
+                        <button type="button" class="mobile-toggle" id="switch-to-register">Sign Up</button>
+                    </div>
+                    <div id="message-login"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sliding Promo Panel -->
+        <div class="promo-slider" id="slider">
+            <h1>🧙 Welcome to Code Quest!</h1>
+            <p id="promo-text">New to Code Quest? Register now and begin your journey!</p>
+            <button onclick="toggleSlide()" id="toggle-button">Register</button>
+        </div>
+    </div>
+
+    <script src="./js/login.js"></script>
+    <script src="./js/theme.js"></script>
+</body>
+
+</html>

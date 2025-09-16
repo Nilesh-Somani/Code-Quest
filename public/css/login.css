@@ -1,0 +1,236 @@
+/* Replace hardcoded colors with variables */
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    background-color: var(--body-bg);
+    color: var(--body-color);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    width: 800px;
+    height: 500px;
+    position: relative;
+    background: var(--container-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.forms-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    position: relative;
+}
+
+.form-panel {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--container-bg);
+    color: var(--body-color);
+    padding: 40px;
+    z-index: 1;
+}
+
+.form-panel h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.form-panel input {
+    width: 80%;
+    padding: 12px;
+    margin: 10px 0;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 5px;
+    color: var(--body-color);
+}
+
+.form-panel button {
+    padding: 12px 30px;
+    background-color: var(--accent);
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.form-panel button:hover {
+    opacity: 0.9;
+}
+
+#message-login,
+#message-register {
+    margin-top: 10px;
+    color: #f66;
+    font-size: 14px;
+}
+
+.promo-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--code-bg), var(--container-bg));
+    color: var(--body-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    transition: transform 0.6s ease-in-out;
+    z-index: 2;
+}
+
+.container.slide .promo-slider {
+    transform: translateX(100%);
+}
+
+.promo-slider h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.promo-slider p {
+    font-size: 14px;
+    color: var(--body-color);
+    margin-bottom: 20px;
+    width: 80%;
+}
+
+.promo-slider button {
+    background-color: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.promo-slider button:hover {
+    background-color: var(--accent);
+    color: #fff;
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        height: 100%;
+        height: auto;
+        flex-direction: column;
+        padding: 20px;
+        font-size: 16px;
+        overflow: visible;
+    }
+    
+    .container form {
+        font-size: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .container input {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .forms-wrapper {
+        flex-direction: column;
+    }
+
+    .form-panel {
+        width: 100%;
+    }
+
+    .promo-slider {
+        display: none;
+    }
+
+    /* Wrap the buttons */
+    .form-buttons-wrapper {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 15px;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .container button[type="submit"],
+    .mobile-toggle {
+        flex: 1;
+        border: none;
+        cursor: pointer;
+    }
+
+    .mobile-login-actions, .mobile-register-actions {
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        /* spacing between text and button */
+        flex-wrap: wrap;
+        /* don't wrap unless absolutely needed */
+        margin-top: 10px;
+        padding: 0 10px;
+    }
+
+    .mobile-text {
+        font-size: 14px;
+        background: none;
+        color: var(--body-color);
+        padding: 0;
+        white-space: wrap;
+        /* prevent breaking in middle of words */
+    }
+
+    .mobile-toggle {
+        padding: 10px 14px;
+        font-size: 14px;
+        border-radius: 6px;
+        background-color: var(--accent, #007bff);
+        color: white;
+        border: none;
+        cursor: pointer;
+        flex-shrink: 0;
+        /* prevent shrinking if space is tight */
+    }
+}
+
+@media (max-width: 410px) {
+    .form-buttons-wrapper {
+        flex-direction: column;
+    }
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background-color: var(--btn-bg);
+    border: 1px solid var(--btn-border);
+    color: var(--btn-color);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 999;
+}

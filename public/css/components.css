@@ -1,0 +1,201 @@
+.btn-group button,
+#load-btn,
+#theme-toggle {
+    background: var(--btn-bg);
+    color: var(--btn-color);
+    border: 1px solid var(--btn-border);
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: background .2s, color .2s;
+}
+
+.btn-group button:hover,
+#load-btn:hover,
+#theme-toggle:hover,
+.lang-btn:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+#npc-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#npc-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--btn-bg);
+    box-shadow: var(--shadow);
+}
+
+#npc-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--accent);
+}
+
+#mcq-header,
+#puzzle-header {
+    text-align: center;
+}
+
+.mcq-box,
+.puzzle-box {
+    max-width: 100%;
+}
+
+.box-header {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--container-border);
+    background: var(--btn-bg);
+    border-radius: 8px 8px 0 0;
+}
+
+.story-text {
+    text-align: center;
+    background: var(--story-bg);
+    color: var(--story-color);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-style: italic;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+}
+
+.question-text {
+    margin-bottom: 12px;
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--text-color);
+    text-align: center;
+}
+
+#question-area .code-block {
+    max-height: 320px;
+    overflow: auto;
+}
+
+.code-block,
+.puzzle-code {
+    white-space: pre-wrap;
+    /* preserves indentation but allows wrapping */
+    overflow-wrap: anywhere;
+    /* break long words/URLs if needed */
+    -webkit-overflow-scrolling: touch;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    padding: 12px;
+    border-radius: 6px;
+    margin: 0;
+    /* pre elements default margin */
+    box-sizing: border-box;
+}
+
+.code-block::-webkit-scrollbar,
+.puzzle-code::-webkit-scrollbar,
+#puzzle-list::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+.code-block::-webkit-scrollbar-thumb,
+.puzzle-code::-webkit-scrollbar-thumb,
+#puzzle-list::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.12);
+    border-radius: 6px;
+}
+
+.option {
+    background: var(--option-bg);
+    border: 1px solid var(--option-border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.puzzle-line {
+    background: var(--option-bg);
+    border: 1px solid var(--option-border);
+    border-radius: 6px;
+    padding: 8px;
+    box-shadow: var(--shadow);
+    cursor: grab;
+    transition: background 0.2s, transform 0.1s;
+    display: block;
+}
+
+.puzzle-line .puzzle-code {
+    margin: 0;
+}
+
+.option:hover,
+.puzzle-line:hover {
+    background: var(--option-hover-bg);
+    color: var(--option-hover-color);
+    transform: translateY(-2px);
+}
+
+#options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    max-height: 420px;
+    overflow: auto;
+}
+
+#puzzle-list {
+    max-height: 360px;
+    overflow: auto;
+    padding: 16px;
+}
+
+#puzzle-list li {
+    list-style: none;
+}
+
+#question-area {
+    background: var(--question-bg);
+    border: 1px solid var(--question-border);
+    border-radius: 6px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+}
+
+#question-area,
+#questionText {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#questionText div {
+    margin-top: 8px;
+    font-size: 1rem;
+}
+
+#puzzle-check {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 12px 16px;
+    cursor: pointer;
+}

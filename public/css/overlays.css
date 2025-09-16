@@ -1,0 +1,64 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 300;
+}
+
+.overlay.active {
+    display: flex;
+}
+
+#loading-overlay {
+    z-index: 350;
+}
+
+.overlay-card {
+    background: var(--container-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.lang-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.lang-btn {
+    color: var(--btn-color);
+    background-color: var(--btn-bg);
+    padding: 12px 24px;
+    border-radius: 5px;
+    font-size: 16px;
+    border: 1px solid var(--btn-border);
+}
+
+.load-button {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.load-button button {
+    background: var(--btn-bg);
+    color: var(--btn-color);
+    border: 1px solid var(--btn-border);
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.load-button button:hover {
+    background: var(--accent);
+    color: #fff;
+}

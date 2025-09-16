@@ -1,0 +1,91 @@
+body {
+    background: var(--body-bg);
+    color: var(--body-color);
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+}
+
+.top-bar {
+    background: var(--top-bar-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    box-shadow: var(--shadow);
+}
+
+.site-title {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--body-color);
+}
+
+.profile-page {
+    margin-top: 2%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 60px);
+    padding: 20px;
+}
+
+.profile-card {
+    background: var(--container-bg);
+    color: var(--body-color);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    transition: transform 0.3s;
+}
+
+.profile-card:hover {
+    transform: scale(1.01);
+}
+
+.avatar {
+    font-size: 60px;
+    margin-bottom: 20px;
+    color: var(--accent);
+}
+
+.profile-card h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.stats p {
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+.btn-group {
+    margin-top: 30px;
+}
+
+.btn-group button {
+    margin: 8px;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: 1px solid;
+    border-radius: 8px;
+    background: var(--btn-bg);
+    color: var(--btn-color);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-group button:hover {
+    background: var(--accent);
+    color: white;
+}

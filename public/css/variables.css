@@ -1,0 +1,57 @@
+/* —— Theme Variables —— */
+:root {
+  --font-family: 'Inter', sans-serif;
+  --body-bg: #f8f9fa;
+  --body-color: #343a40;
+  --top-bar-bg: #ffffff;
+  --overlay-bg: var(--body-bg);
+  --btn-bg: #ffffff;
+  --btn-border: #ced4da;
+  --btn-color: #343a40;
+  --container-bg: #ffffff;
+  --container-border: #ced4da;
+  --code-bg: #f1f1f1;
+  --code-border: #ced4da;
+  --story-bg: #e9ecef;
+  --story-color: #495057;
+  --question-bg: #ffffff;
+  --question-border: #ced4da;
+  --option-bg: #ffffff;
+  --option-border: #ced4da;
+  --option-hover-bg: #4e54c8;
+  --option-hover-color: #ffffff;
+  --accent: #4e54c8;
+  --shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+  --popup-bg: rgba(0, 0, 0, 0.8);
+  --popup-color: #ffffff;
+  --popup-box-bg: #ffffff;
+  --popup-box-color: #000000;
+}
+
+[data-theme="dark"] {
+  --body-bg: #1e1e1e;
+  --body-color: #dcdcdc;
+  --top-bar-bg: #2c2c2c;
+  --overlay-bg: var(--body-bg);
+  --btn-bg: #2c2c2c;
+  --btn-border: #444444;
+  --btn-color: #ffffff;
+  --container-bg: #252526;
+  --container-border: #3c3c3c;
+  --code-bg: #1e1e1e;
+  --code-border: #444444;
+  --story-bg: #343434;
+  --story-color: #d7ba7d;
+  --question-bg: #2c2c2c;
+  --question-border: #444444;
+  --option-bg: #2c2c2c;
+  --option-border: #444444;
+  --option-hover-bg: #9cdcfe;
+  --option-hover-color: #1e1e1e;
+  --accent: #9cdcfe;
+  --shadow: rgba(0, 0, 0, 0.5) 0px 4px 12px;
+  --popup-bg: rgba(0, 0, 0, 0.9);
+  --popup-color: #ffffff;
+  --popup-box-bg: #2c2c2c;
+  --popup-box-color: #ffffff;
+}
