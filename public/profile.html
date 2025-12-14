@@ -7,6 +7,8 @@
     <title>🧙‍♂️ Code Quest | Player Profile</title>
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/overlays.css" />
+    <link rel="stylesheet" href="./css/utilities.css" />
     <link rel="stylesheet" href="./css/profile.css" />
     <link rel="stylesheet" href="./css/variables.css" />
     <script src="https://kit.fontawesome.com/7a841d6ef4.js" crossorigin="anonymous"></script>
@@ -17,6 +19,9 @@
         <div class="site-title">🧠 Code Quest</div>
         <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
     </div>
+
+    <!-- Popup Overlay -->
+    <div id="popup-overlay" class="overlay hidden"></div>
 
     <main class="profile-page">
         <div class="profile-card">
@@ -38,6 +43,7 @@
     </main>
 
     <script src="./js/theme.js"></script>
+    <script src="./js/popup.js"></script>
     <script src="./js/profile.js"></script>
 </body>
 
