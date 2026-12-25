@@ -475,6 +475,15 @@ describe('Phase 10 - Render Production CORS & Health Check (server.js & duelServ
 
         assert.equal(evilRes.status, 503);
         assert.equal(evilRes.headers['access-control-allow-origin'], undefined);
+        assert.equal(evilRes.headers['cross-origin-resource-policy'], 'cross-origin');
+    });
+
+    it('GET /health sets Cross-Origin-Resource-Policy: cross-origin so external no-cors warmup checks succeed', async () => {
+        delete require.cache[SERVER_PATH];
+        const { app } = require('../server');
+
+        const res = await request(app).get('/health');
+        assert.equal(res.headers['cross-origin-resource-policy'], 'cross-origin');
     });
 
     it('initDuelServer in production includes RENDER_EXTERNAL_URL in io.engine.opts.cors.origin and rejects untrusted origins', async () => {
