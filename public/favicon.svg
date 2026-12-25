@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cqGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4338ca"/>
+      <stop offset="52%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="cqShine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#cqGrad)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="url(#cqShine)" stroke-width="1.5"/>
+  <path d="M32 9.5L51.5 17.5V31.8C51.5 43.4 42.8 51.4 32 55C21.2 51.4 12.5 43.4 12.5 31.8V17.5L32 9.5Z" fill="#ffffff" fill-opacity="0.09" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M24.25 25.25L17.5 32L24.25 38.75" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39.75 25.25L46.5 32L39.75 38.75" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 22.5L34.3 29.7L41.5 32L34.3 34.3L32 41.5L29.7 34.3L22.5 32L29.7 29.7Z" fill="#ffffff"/>
+</svg>

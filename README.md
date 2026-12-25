@@ -1,3 +1,5 @@
+<p><img src="./public/favicon.svg" alt="Code Quest logo" width="44" height="44" /></p>
+
 # Code Quest
 
 **A full-stack, gamified coding quest, spaced-repetition, and real-time duel platform.**

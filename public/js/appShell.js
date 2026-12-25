@@ -18,7 +18,7 @@
     let mobileDrawerGlobalHandlersBound = false;
 
     const ICONS = {
-        brand: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/>',
+        brand: '<path d="M12 2.5L20 5.8V11.8C20 16.8 16.5 20.2 12 21.8C7.5 20.2 4 16.8 4 11.8V5.8L12 2.5Z"/><polyline points="8.5 9.5 6 12 8.5 14.5"/><polyline points="15.5 9.5 18 12 15.5 14.5"/><path d="M12 9L12.9 11.1L15 12L12.9 12.9L12 15L11.1 12.9L9 12L11.1 11.1Z" fill="currentColor" stroke="none"/>',
         play: '<polygon points="6 3 20 12 6 21 6 3"/>',
         swords: '<polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="3" y1="19" x2="5" y2="21"/>',
         calendar: '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
