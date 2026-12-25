@@ -1,65 +1,22 @@
-// server/models/Question.js
 const mongoose = require('mongoose');
+const { buildQuestionFields } = require('./questionFields');
 
-const questionSchema = new mongoose.Schema({
-    type: {
-        type: String,
-        enum: ['MCQ', 'Puzzle', 'Promotional'],
-        required: true
-    },
-    language: { type: String, required: true },
-    tier: { type: String, enum: ['Basic', 'Intermediate', 'Advanced'], required: true },
-    difficulty: { type: String, enum: ['Easy', 'Medium', 'Hard'], required: true },
-
-    // Shared intro or context
-    story: { type: String, required: true },
-
-    // For MCQ & Promotional
-    question: {
-        type: String,
-        required: function () {
-            return this.type === 'MCQ' || this.type === 'Promotional';
-        }
-    },
-    codeBlock: {
-        type: String,
-        default: ''  // optional, but present if your MCQ or Promo has sample code
-    },
-    options: {
-        type: [String],
-        validate: {
-            validator(v) {
-                if (this.type === 'MCQ' || this.type === 'Promotional') {
-                    return Array.isArray(v) && v.length === 4;
-                }
-                return true;
-            },
-            message: 'Options must be an array of 4 strings.'
-        }
-    },
-    correctIndex: {
-        type: Number,
-        required: function () {
-            return this.type === 'MCQ' || this.type === 'Promotional';
+const questionSchema = new mongoose.Schema(
+    {
+        ...buildQuestionFields({ uniqueHash: true }),
+        status: {
+            type: String,
+            enum: ['published', 'pending_script', 'rejected_auto', 'pending_admin', 'rejected_admin'],
+            default: 'published',
         },
-        min: 0,
-        max: 3
     },
+    { timestamps: true }
+);
 
-    // For Puzzle — an ordered block of code lines
-    puzzleText: {
-        type: [String],
-        validate: {
-            validator(v) {
-                if (this.type === 'Puzzle') {
-                    return Array.isArray(v) && v.length >= 6;
-                }
-                return true;
-            },
-            message: 'Puzzle must have at least 6 lines.'
-        }
-    }
-
-}, { timestamps: true });
+questionSchema.index({ language: 1, tier: 1, difficulty: 1, status: 1, type: 1 });
+questionSchema.index({ status: 1, type: 1 });
+questionSchema.index({ status: 1, language: 1 });
+questionSchema.index({ language: 1, tier: 1, status: 1, createdAt: -1 });
+questionSchema.index({ question: 'text', topic: 'text', explanation: 'text' });
 
 module.exports = mongoose.model('Question', questionSchema);
