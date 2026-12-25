@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Syntax Check & Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Syntax check
+        run: |
+          node --check server.js
+          for file in public/js/*.js; do
+            node --check "$file"
+          done
+
+      - name: Run tests
+        run: npm test
+
+      - name: Write job summary
+        if: always()
+        run: |
+          {
+            echo "### Code-Quest CI Summary"
+            echo ""
+            echo "- **Node.js:** $(node -v)"
+            echo "- **Trigger:** \`${{ github.event_name }}\`"
+            echo "- **Ref:** \`${{ github.ref_name }}\`"
+            echo "- **Job Status:** \`${{ job.status }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

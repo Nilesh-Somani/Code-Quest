@@ -1,0 +1,18 @@
+# Environment files
+.env
+.env.*.local
+
+# Dependencies and lockfile
+node_modules/
+package-lock.json
+
+# Test coverage and scratch outputs
+coverage/
+.scratch/
+
+# Logs
+*.log
+
+# OS artifacts
+.DS_Store
+Thumbs.db

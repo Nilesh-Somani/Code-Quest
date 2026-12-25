@@ -1,0 +1,40 @@
+# Code-Quest Local Sandbox & Optional Scaling Stack
+#
+# Quick start (Piston sandbox for Java & C/C++ CodeChallenge):
+#   docker compose up -d piston
+#
+# Install runtimes into the running Piston container (one-time, persisted in piston_packages volume):
+#   # Option A — via Piston CLI inside the container:
+#   docker exec codequest-piston piston ppman install java gcc python node
+#
+#   # Option B — via Piston REST API (adjust versions from GET http://localhost:2000/api/v2/packages):
+#   curl -X POST http://localhost:2000/api/v2/packages -H "Content-Type: application/json" -d '{"language":"java","version":"15.0.2"}'
+#   curl -X POST http://localhost:2000/api/v2/packages -H "Content-Type: application/json" -d '{"language":"gcc","version":"10.2.0"}'
+#   curl -X POST http://localhost:2000/api/v2/packages -H "Content-Type: application/json" -d '{"language":"python","version":"3.10.0"}'
+#   curl -X POST http://localhost:2000/api/v2/packages -H "Content-Type: application/json" -d '{"language":"node","version":"18.15.0"}'
+#
+# Optional horizontal scaling with Redis (Socket.IO Redis adapter):
+#   docker compose --profile scale up -d
+
+services:
+  piston:
+    image: ghcr.io/engineer-man/piston:latest
+    container_name: codequest-piston
+    ports:
+      - "127.0.0.1:2000:2000"
+    privileged: true
+    volumes:
+      - piston_packages:/piston/packages
+    restart: unless-stopped
+
+  # Optional Redis service for multi-instance Socket.IO scaling (set USE_REDIS_ADAPTER=true)
+  redis:
+    profiles: ["scale"]
+    image: redis:7-alpine
+    container_name: codequest-redis
+    ports:
+      - "127.0.0.1:6379:6379"
+    restart: unless-stopped
+
+volumes:
+  piston_packages:
