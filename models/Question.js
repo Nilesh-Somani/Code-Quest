@@ -17,6 +17,9 @@ questionSchema.index({ language: 1, tier: 1, difficulty: 1, status: 1, type: 1 }
 questionSchema.index({ status: 1, type: 1 });
 questionSchema.index({ status: 1, language: 1 });
 questionSchema.index({ language: 1, tier: 1, status: 1, createdAt: -1 });
-questionSchema.index({ question: 'text', topic: 'text', explanation: 'text' });
+questionSchema.index(
+    { question: 'text', topic: 'text', explanation: 'text' },
+    { default_language: 'english', language_override: 'textSearchLanguage' }
+);
 
 module.exports = mongoose.model('Question', questionSchema);

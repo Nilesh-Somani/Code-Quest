@@ -1,4 +1,3 @@
-require('dotenv').config();
 const crypto = require('crypto');
 const mongoose = require('mongoose');
 const Question = require('../models/Question');
@@ -56,7 +55,86 @@ async function applyBulkUpdates(Model, bulkOps) {
     }
 }
 
+const QUESTION_TEXT_INDEX_NAME = 'question_text_topic_text_explanation_text';
+const QUESTION_TEXT_LANGUAGE_OVERRIDE = 'textSearchLanguage';
+
+/**
+ * Drops a legacy Question text index using MongoDB's default `language` override
+ * and resyncs schema indexes so inserts with `language: 'Python' | ...` succeed.
+ */
+async function ensureQuestionTextIndex({ dryRun = false } = {}) {
+    const collection = Question && Question.collection;
+    if (!collection) {
+        return { checked: false, dropped: false, synced: false };
+    }
+
+    const isConnected = Boolean(mongoose.connection && mongoose.connection.readyState === 1);
+    const hasOwnGetIndexes = Object.prototype.hasOwnProperty.call(collection, 'getIndexes');
+    const hasOwnListIndexes = Object.prototype.hasOwnProperty.call(collection, 'listIndexes');
+
+    // Avoid Mongoose command buffering hangs when models are mocked without an active DB connection.
+    if (!isConnected && collection.buffer && !hasOwnGetIndexes && !hasOwnListIndexes) {
+        return { checked: false, dropped: false, synced: false };
+    }
+
+    const canGetIndexes = typeof collection.getIndexes === 'function';
+    const canListIndexes = typeof collection.listIndexes === 'function';
+    if (!canGetIndexes && !canListIndexes) {
+        return { checked: false, dropped: false, synced: false };
+    }
+
+    let indexes;
+    try {
+        if (hasOwnGetIndexes || (!isConnected && canGetIndexes && !hasOwnListIndexes) || !canListIndexes) {
+            indexes = await collection.getIndexes({ full: true });
+        } else {
+            const cursor = collection.listIndexes();
+            indexes = cursor && typeof cursor.toArray === 'function'
+                ? await cursor.toArray()
+                : await cursor;
+        }
+    } catch (err) {
+        if (err && (err.codeName === 'NamespaceNotFound' || err.code === 26)) {
+            return { checked: true, dropped: false, synced: false };
+        }
+        throw err;
+    }
+
+    let textIndex = null;
+    if (Array.isArray(indexes)) {
+        textIndex = indexes.find((idx) => idx && idx.name === QUESTION_TEXT_INDEX_NAME) || null;
+    } else if (indexes && typeof indexes === 'object') {
+        const entry = indexes[QUESTION_TEXT_INDEX_NAME];
+        if (entry && !Array.isArray(entry) && typeof entry === 'object') {
+            textIndex = entry;
+        }
+    }
+
+    if (!textIndex || textIndex.language_override === QUESTION_TEXT_LANGUAGE_OVERRIDE) {
+        return { checked: true, dropped: false, synced: false };
+    }
+
+    if (dryRun) {
+        return { checked: true, dropped: false, synced: false, needsRecreate: true };
+    }
+
+    if (typeof collection.dropIndex === 'function') {
+        await collection.dropIndex(QUESTION_TEXT_INDEX_NAME);
+    }
+
+    const canSyncIndexes =
+        typeof Question.syncIndexes === 'function' &&
+        (isConnected || Question.syncIndexes !== mongoose.Model.syncIndexes);
+    if (canSyncIndexes) {
+        await Question.syncIndexes();
+    }
+
+    return { checked: true, dropped: true, synced: canSyncIndexes };
+}
+
 async function backfillQuestions({ dryRun = false } = {}) {
+    await ensureQuestionTextIndex({ dryRun });
+
     const questions = await Question.find({}).lean();
     const seenHashes = new Set(questions.map((q) => q.contentHash).filter(Boolean));
 
@@ -304,6 +382,7 @@ async function main() {
 }
 
 if (require.main === module) {
+    require('dotenv').config();
     main().catch((err) => {
         console.error('[backfillQuestions] failed:', err);
         process.exit(1);
@@ -313,5 +392,6 @@ if (require.main === module) {
 module.exports = {
     computeQuestionContentHash,
     tokenizeQuestion,
+    ensureQuestionTextIndex,
     backfillQuestions,
 };

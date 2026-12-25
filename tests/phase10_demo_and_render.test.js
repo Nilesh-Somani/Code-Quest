@@ -19,6 +19,7 @@ const PlayerQuestionState = require('../models/PlayerQuestionState');
 const DuelMatch = require('../models/DuelMatch');
 
 const { DEMO_PASSWORD, DEMO_USERS, seedDemoData } = require('../scripts/seedDemoData');
+const { ensureQuestionTextIndex } = require('../scripts/backfillQuestions');
 const { verifyQuizSubmission } = require('../services/moderation/contentVerifier');
 const { validateAvatarValue } = require('../utils/avatar');
 const { initDuelServer } = require('../services/duels/duelServer');
@@ -324,6 +325,57 @@ describe('Phase 10 - Demo Seeder Integrity (scripts/seedDemoData.js)', () => {
         assert.equal(summary.duels.matchesUpserted, 5);
         assert.equal(summary.drafts.draftsUpserted, 3);
         assert.equal(summary.drafts.errors.length, 0);
+    });
+
+    it('Question schema configures textSearchLanguage as language_override on the text index', () => {
+        const textIndex = Question.schema
+            .indexes()
+            .find(
+                ([fields]) =>
+                    fields &&
+                    fields.question === 'text' &&
+                    fields.topic === 'text' &&
+                    fields.explanation === 'text'
+            );
+
+        assert.ok(textIndex, 'Expected Question text index on question, topic, and explanation');
+        const [, options] = textIndex;
+        assert.equal(options.default_language, 'english');
+        assert.equal(options.language_override, 'textSearchLanguage');
+    });
+
+    it('ensureQuestionTextIndex drops stale text index with default language_override and skips when already configured', async () => {
+        const droppedIndexes = [];
+        let syncCalls = 0;
+
+        let currentOverride = 'language';
+        patchMethod(Question, 'collection', {
+            getIndexes: async () => [
+                { name: '_id_', key: { _id: 1 } },
+                {
+                    name: 'question_text_topic_text_explanation_text',
+                    key: { _fts: 'text', _ftsx: 1 },
+                    language_override: currentOverride,
+                },
+            ],
+            dropIndex: async (name) => {
+                droppedIndexes.push(name);
+            },
+        });
+        patchMethod(Question, 'syncIndexes', async () => {
+            syncCalls += 1;
+        });
+
+        const firstResult = await ensureQuestionTextIndex();
+        assert.deepEqual(firstResult, { checked: true, dropped: true, synced: true });
+        assert.deepEqual(droppedIndexes, ['question_text_topic_text_explanation_text']);
+        assert.equal(syncCalls, 1);
+
+        currentOverride = 'textSearchLanguage';
+        const secondResult = await ensureQuestionTextIndex();
+        assert.deepEqual(secondResult, { checked: true, dropped: false, synced: false });
+        assert.equal(droppedIndexes.length, 1);
+        assert.equal(syncCalls, 1);
     });
 
     it('verifyQuizSubmission accepts a FillInBlank quiz with a 14-char underscore blank marker and still rejects repeated non-underscore character flooding', async () => {

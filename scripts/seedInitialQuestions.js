@@ -4,6 +4,7 @@ const { LANGUAGE_NPCS } = require('../utils/npcs');
 const { checkAndInsertQuestion } = require('../services/questions/dedupAndLevelCheck');
 const { EXPANDED_QUESTIONS, seedExpandedQuestions } = require('./seedExpandedQuestions');
 const { seedCommunity } = require('./seedCommunity');
+const { ensureQuestionTextIndex } = require('./backfillQuestions');
 
 const INITIAL_NPCS = LANGUAGE_NPCS;
 
@@ -738,6 +739,8 @@ async function seedNPCs() {
 }
 
 async function seedQuestions({ includeExpanded = !process.argv.includes('--initial-only') } = {}) {
+    await ensureQuestionTextIndex();
+
     let inserted = 0;
     let skipped = 0;
     const errors = [];
