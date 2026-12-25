@@ -1,40 +1,36 @@
-// server/routes/questions.js
 const express = require('express');
-const router = express.Router();
 const Question = require('../models/Question');
+const { SUPPORTED_LANGUAGES } = require('../utils/ranks');
+const { sanitizeQuestionForClient } = require('../services/questions/questionPoolService');
 
-const languageMap = ["Java", "C/C++", "Python", "Web"]
-// GET /api/questions/fetch/:type/:language/:tier/:difficulty
-// Returns *all* matching questions, randomized, up to the requested count.
-router.get('/fetch/:type/:language/:tier/:difficulty', async (req, res) => {
-    let { type, language, tier, difficulty } = req.params;
-    language = languageMap[language] || language;
+const router = express.Router();
 
-    const counts = { MCQ: 9, Puzzle: 3, Promotional: 1 };
-    const limit = counts[type] || 0;
-
+// GET /api/questions/public/samples
+router.get('/public/samples', async (req, res) => {
     try {
-        // 1. Fetch all matching
-        const all = await Question.find({ type, language, tier, difficulty }).lean();
-
-        if (!all.length) {
-            return res.status(404).json({ error: `No questions found for ${type}` });
+        const rawLang = req.query && req.query.language ? String(req.query.language).trim() : '';
+        if (rawLang && !SUPPORTED_LANGUAGES.includes(rawLang)) {
+            return res.status(400).json({ error: `Unsupported language "${rawLang}".` });
         }
 
-        // 2. Shuffle in-memory
-        for (let i = all.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [all[i], all[j]] = [all[j], all[i]];
+        const rawLimit = Number.parseInt(req.query && req.query.limit, 10);
+        const limit = Number.isInteger(rawLimit) ? Math.max(1, Math.min(12, rawLimit)) : 6;
+
+        const match = { status: 'published' };
+        if (rawLang) {
+            match.language = rawLang;
         }
 
-        // 3. Take the first `limit`
-        const selected = all.slice(0, limit);
+        const sampled = await Question.aggregate([
+            { $match: match },
+            { $sample: { size: limit } },
+        ]);
 
-        // 4. Return
-        return res.json(selected);
+        const samples = sampled.map((q) => sanitizeQuestionForClient(q));
+        return res.json({ samples });
     } catch (err) {
-        console.error('❌ DB error:', err);
-        return res.status(500).json({ error: 'Server error fetching questions.' });
+        console.error('❌ DB error fetching public samples:', err);
+        return res.status(500).json({ error: 'Server error fetching public samples.' });
     }
 });
 
