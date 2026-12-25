@@ -8,7 +8,7 @@
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20.0.0-10b981.svg)](./package.json)
 [![Tests: 159 Passing](https://img.shields.io/badge/Tests-159%20passing-0ea5e9.svg)](./tests)
 
-[Features](#features) · [Tech Stack](#tech-stack) · [Quick Start](#quick-start) · [Demo Accounts](#demo-showcase-data--accounts) · [Render Guide](#render-deployment--environment-variables-guide) · [Architecture](./docs/architecture.md) · [API & Sockets](./docs/api.md) · [Contributing](./CONTRIBUTING.md) · [Security](./SECURITY.md)
+[Features](#features) · [Tech Stack](#tech-stack) · [Diagrams](#architecture--uml-diagrams) · [Quick Start](#quick-start) · [Demo Accounts](#demo-showcase-data--accounts) · [Render Guide](#render-deployment--environment-variables-guide) · [Architecture](./docs/architecture.md) · [API & Sockets](./docs/api.md) · [Contributing](./CONTRIBUTING.md) · [Security](./SECURITY.md)
 
 ---
 
@@ -35,6 +35,16 @@
 | **Sandboxes & AI** | Node `worker_threads`, Python `-I` subprocess, `sql.js`, Piston v2, multi-provider AI (`gemini`, `groq`, `together`, `openai`, `anthropic`) |
 | **Frontend** | Vanilla HTML/CSS/JS (`public/css/variables.css`, `design-system.css`, `appShell.js`), self-hosted `PrismJS`, `marked`, `SortableJS` |
 | **Testing** | Built-in `node --test` + `supertest` (`159` passing tests) |
+
+---
+
+## Architecture & UML Diagrams
+
+| System Architecture | MongoDB Schema Topology (ER Diagram) |
+| --- | --- |
+| ![System Architecture](./docs/assets/system-architecture.png) | ![Entity-Relationship Diagram](./docs/assets/er-diagram.png) |
+
+See [docs/architecture.md](./docs/architecture.md) for the full technical breakdown, including the [Quest & Duel Sequence Diagram](./docs/architecture.md#6-quest--duel-flow) and [Use Case Diagram](./docs/architecture.md#7-role-boundaries).
 
 ---
 

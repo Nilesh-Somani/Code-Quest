@@ -4,7 +4,9 @@ Code Quest is a full-stack, gamified coding education and real-time duel platfor
 
 ---
 
-## 1. High-Level Request & WebSocket Flow
+## 1. System Overview & Request Flow
+
+![System Architecture](./assets/system-architecture.png)
 
 [`server.js`](../server.js) creates a single `http.Server` shared between Express HTTP routes and the Socket.IO duel server (`initDuelServer`):
 
@@ -36,6 +38,8 @@ Client Browser (HTML/CSS/JS + Socket.IO Client)
 ---
 
 ## 2. Data Layer (11 Mongoose Models)
+
+![Entity-Relationship Diagram](./assets/er-diagram.png)
 
 All schemas live under [`models/`](../models) (with shared question fields defined in [`models/questionFields.js`](../models/questionFields.js)):
 
@@ -108,3 +112,19 @@ Hidden test case inputs, expected outputs, and actual values are stripped when `
   - **SVG Icon Registry (`CQ.icon` / `CQ.ICONS`):** Central `24x24` `currentColor` inline SVG icons for navigation, HUD pills (hearts, streak, XP), editors, modals, and data tables.
   - **Theme Engine (`CQ.applyTheme`, `CQ.getThemePreference`, `CQ.resolveEffectiveTheme`):** Synchronizes `localStorage`, `<html data-theme="...">`, and authenticated `/api/user/theme` persistence.
   - **Custom Controls & Navigation:** Provides `CQ.initShell()`, `CQ.modal`, `CQ.confirm`, `CQ.toast`, `CQ.initTooltips`, `CQ.createDataTable`, `CQ.createCodeEditor`, `CQ.mountCodeChallenge`, and `CQ.buildAuthUrl()` to enforce clean path-based URLs and zero-native-dialog UI consistency across all pages in [`public/`](../public).
+
+---
+
+## 6. Quest & Duel Flow
+
+End-to-end interaction across skill tree filtering (`GET /tracks/:tier/:diff` and `POST /round/start`), server-side sandbox grading & SM-style spaced repetition (`POST /api/game/answer`), and real-time 1v1 Socket.IO duels (`duel:join_queue`, `duel:matched`, `duel:submit_answer` / `duel:run_code`, `duel:finished`) with Elo settlement in [`services/duels/duelServer.js`](../services/duels/duelServer.js):
+
+![Quest & Duel Sequence Diagram](./assets/quest-duel-sequence.png)
+
+---
+
+## 7. Role Boundaries
+
+Capability mapping across public discovery (**Guest Visitor**), interactive learning & sandboxes (**Learner (User)**), daily quests & real-time duels (**Duelist & Daily**), community blogs & quizzes (**Community Creator**), and moderation & AI question curation (**Administrator**):
+
+![Use Case Diagram](./assets/use-case-diagram.png)
