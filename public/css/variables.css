@@ -1,57 +1,164 @@
-/* —— Theme Variables —— */
+/* —— Code Quest Theme Variables —— */
 :root {
-  --font-family: 'Inter', sans-serif;
-  --body-bg: #f8f9fa;
-  --body-color: #343a40;
-  --top-bar-bg: #ffffff;
-  --overlay-bg: var(--body-bg);
-  --btn-bg: #ffffff;
-  --btn-border: #ced4da;
-  --btn-color: #343a40;
-  --container-bg: #ffffff;
-  --container-border: #ced4da;
-  --code-bg: #f1f1f1;
-  --code-border: #ced4da;
-  --story-bg: #e9ecef;
-  --story-color: #495057;
-  --question-bg: #ffffff;
-  --question-border: #ced4da;
-  --option-bg: #ffffff;
-  --option-border: #ced4da;
-  --option-hover-bg: #4e54c8;
-  --option-hover-color: #ffffff;
-  --accent: #4e54c8;
-  --shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
-  --popup-bg: rgba(0, 0, 0, 0.8);
-  --popup-color: #ffffff;
-  --popup-box-bg: #ffffff;
-  --popup-box-color: #000000;
+  --cq-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --cq-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --cq-bg: #f8fafc;
+  --cq-surface: #ffffff;
+  --cq-surface-2: #f1f5f9;
+  --cq-border: #e2e8f0;
+  --cq-text: #0f172a;
+  --cq-muted: #64748b;
+
+  --cq-accent: #4f46e5;
+  --cq-accent-hover: #4338ca;
+  --cq-accent-solid: #4f46e5;
+  --cq-accent-solid-hover: #4338ca;
+  --cq-accent-soft: rgba(79, 70, 229, 0.12);
+  --cq-accent-2: #0ea5e9;
+  --cq-accent-2-soft: rgba(14, 165, 233, 0.12);
+
+  --cq-success: #10b981;
+  --cq-success-soft: rgba(16, 185, 129, 0.14);
+  --cq-success-text: #065f46;
+  --cq-warn: #f59e0b;
+  --cq-warn-soft: rgba(245, 158, 11, 0.15);
+  --cq-warn-text: #92400e;
+  --cq-danger: #ef4444;
+  --cq-danger-soft: rgba(239, 68, 68, 0.14);
+  --cq-danger-text: #b91c1c;
+  --cq-bronze: #b45309;
+
+  --cq-code-bg: #f8fafc;
+  --cq-code-surface: #f1f5f9;
+  --cq-code-text: #0f172a;
+  --cq-code-border: #cbd5e1;
+  --cq-code-gutter-bg: #e2e8f0;
+  --cq-code-muted: #475569;
+
+  --cq-prism-comment: #475569;
+  --cq-prism-punctuation: #475569;
+  --cq-prism-tag: #be123c;
+  --cq-prism-function: #1d4ed8;
+  --cq-prism-number: #c2410c;
+  --cq-prism-class: #b45309;
+  --cq-prism-keyword: #6d28d9;
+  --cq-prism-string: #047857;
+  --cq-prism-operator: #0e7490;
+
+  --cq-tooltip-bg: #0f172a;
+  --cq-tooltip-text: #f8fafc;
+  --cq-tooltip-border: rgba(148, 163, 184, 0.28);
+
+  --cq-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --cq-shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.12);
+  --cq-radius: 14px;
+  --cq-radius-sm: 8px;
+  --cq-radius-lg: 20px;
 }
 
 [data-theme="dark"] {
-  --body-bg: #1e1e1e;
-  --body-color: #dcdcdc;
-  --top-bar-bg: #2c2c2c;
-  --overlay-bg: var(--body-bg);
-  --btn-bg: #2c2c2c;
-  --btn-border: #444444;
-  --btn-color: #ffffff;
-  --container-bg: #252526;
-  --container-border: #3c3c3c;
-  --code-bg: #1e1e1e;
-  --code-border: #444444;
-  --story-bg: #343434;
-  --story-color: #d7ba7d;
-  --question-bg: #2c2c2c;
-  --question-border: #444444;
-  --option-bg: #2c2c2c;
-  --option-border: #444444;
-  --option-hover-bg: #9cdcfe;
-  --option-hover-color: #1e1e1e;
-  --accent: #9cdcfe;
-  --shadow: rgba(0, 0, 0, 0.5) 0px 4px 12px;
-  --popup-bg: rgba(0, 0, 0, 0.9);
-  --popup-color: #ffffff;
-  --popup-box-bg: #2c2c2c;
-  --popup-box-color: #ffffff;
+  --cq-bg: #0b1120;
+  --cq-surface: #131c31;
+  --cq-surface-2: #1c2842;
+  --cq-border: #263554;
+  --cq-text: #f1f5f9;
+  --cq-muted: #94a3b8;
+
+  --cq-accent: #818cf8;
+  --cq-accent-hover: #6366f1;
+  --cq-accent-solid: #4f46e5;
+  --cq-accent-solid-hover: #4338ca;
+  --cq-accent-soft: rgba(129, 140, 248, 0.16);
+  --cq-accent-2: #38bdf8;
+  --cq-accent-2-soft: rgba(56, 189, 248, 0.16);
+
+  --cq-success: #34d399;
+  --cq-success-soft: rgba(52, 211, 153, 0.16);
+  --cq-success-text: var(--cq-success);
+  --cq-warn: #fbbf24;
+  --cq-warn-soft: rgba(251, 191, 36, 0.16);
+  --cq-warn-text: var(--cq-warn);
+  --cq-danger: #f87171;
+  --cq-danger-soft: rgba(248, 113, 113, 0.16);
+  --cq-danger-text: var(--cq-danger);
+  --cq-bronze: #d97706;
+
+  --cq-code-bg: #141a29;
+  --cq-code-surface: #1c2438;
+  --cq-code-text: #e2e8f0;
+  --cq-code-border: rgba(148, 163, 184, 0.22);
+  --cq-code-gutter-bg: #101624;
+  --cq-code-muted: #94a3b8;
+
+  --cq-prism-comment: #94a3b8;
+  --cq-prism-punctuation: #cbd5e1;
+  --cq-prism-tag: #f87171;
+  --cq-prism-function: #60a5fa;
+  --cq-prism-number: #fb923c;
+  --cq-prism-class: #fbbf24;
+  --cq-prism-keyword: #c084fc;
+  --cq-prism-string: #4ade80;
+  --cq-prism-operator: #22d3ee;
+
+  --cq-tooltip-bg: #1e293b;
+  --cq-tooltip-text: #f8fafc;
+  --cq-tooltip-border: rgba(129, 140, 248, 0.35);
+
+  --cq-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --cq-shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cq-bg: #0b1120;
+    --cq-surface: #131c31;
+    --cq-surface-2: #1c2842;
+    --cq-border: #263554;
+    --cq-text: #f1f5f9;
+    --cq-muted: #94a3b8;
+
+    --cq-accent: #818cf8;
+    --cq-accent-hover: #6366f1;
+    --cq-accent-solid: #4f46e5;
+    --cq-accent-solid-hover: #4338ca;
+    --cq-accent-soft: rgba(129, 140, 248, 0.16);
+    --cq-accent-2: #38bdf8;
+    --cq-accent-2-soft: rgba(56, 189, 248, 0.16);
+
+    --cq-success: #34d399;
+    --cq-success-soft: rgba(52, 211, 153, 0.16);
+    --cq-success-text: var(--cq-success);
+    --cq-warn: #fbbf24;
+    --cq-warn-soft: rgba(251, 191, 36, 0.16);
+    --cq-warn-text: var(--cq-warn);
+    --cq-danger: #f87171;
+    --cq-danger-soft: rgba(248, 113, 113, 0.16);
+    --cq-danger-text: var(--cq-danger);
+    --cq-bronze: #d97706;
+
+    --cq-code-bg: #141a29;
+    --cq-code-surface: #1c2438;
+    --cq-code-text: #e2e8f0;
+    --cq-code-border: rgba(148, 163, 184, 0.22);
+    --cq-code-gutter-bg: #101624;
+    --cq-code-muted: #94a3b8;
+
+    --cq-prism-comment: #94a3b8;
+    --cq-prism-punctuation: #cbd5e1;
+    --cq-prism-tag: #f87171;
+    --cq-prism-function: #60a5fa;
+    --cq-prism-number: #fb923c;
+    --cq-prism-class: #fbbf24;
+    --cq-prism-keyword: #c084fc;
+    --cq-prism-string: #4ade80;
+    --cq-prism-operator: #22d3ee;
+
+    --cq-tooltip-bg: #1e293b;
+    --cq-tooltip-text: #f8fafc;
+    --cq-tooltip-border: rgba(129, 140, 248, 0.35);
+
+    --cq-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    --cq-shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.5);
+  }
 }

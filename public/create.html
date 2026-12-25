@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creator Studio — Code Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/vendor/prismjs/themes/prism-tomorrow.min.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/design-system.css" />
+</head>
+<body>
+    <header id="cq-navbar"></header>
+
+    <main class="cq-page">
+        <div class="cq-container" style="max-width: 980px;">
+        <div class="cq-flex-between" style="flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+            <div>
+                <h1 class="cq-section-title" style="margin-bottom: 0.25rem;">Creator Studio</h1>
+                <p class="cq-muted" style="margin: 0;">Author Question Blogs or Community Quizzes. Submissions pass automated Stage 1 checks before admin review.</p>
+            </div>
+            <div class="cq-tabs" id="studio-tabs" role="tablist" aria-label="Creator Studio sections">
+                <button type="button" id="studio-tab-blog" class="cq-tab active" data-tab="blog" role="tab" aria-selected="true" aria-controls="tab-blog">Write Question Blog</button>
+                <button type="button" id="studio-tab-quiz" class="cq-tab" data-tab="quiz" role="tab" aria-selected="false" aria-controls="tab-quiz">Create Quiz / MCQ</button>
+                <button type="button" id="studio-tab-submissions" class="cq-tab" data-tab="submissions" role="tab" aria-selected="false" aria-controls="tab-submissions">My Submissions</button>
+            </div>
+        </div>
+
+        <!-- TAB 1: BLOG EDITOR -->
+        <section id="tab-blog" class="cq-card" role="tabpanel" aria-labelledby="studio-tab-blog">
+            <div id="blog-edit-banner" class="cq-card edit-banner" hidden>
+                <div class="cq-flex-between" style="flex-wrap: wrap; gap: 0.5rem;">
+                    <span>Editing existing blog: <strong id="blog-edit-title"></strong></span>
+                    <button type="button" id="cancel-blog-edit-btn" class="cq-btn cq-btn-ghost cq-btn-sm">Cancel Edit</button>
+                </div>
+            </div>
+
+            <form id="blog-form">
+                <div id="create-blog-details">
+                <div class="cq-field">
+                    <label class="cq-label" for="blog-title">Title (6–160 characters)</label>
+                    <input id="blog-title" type="text" class="cq-input" minlength="6" maxlength="160" required placeholder="e.g., Avoiding Off-by-One Bugs in Python Binary Search" />
+                </div>
+
+                <div class="create-grid-3">
+                    <div class="cq-field">
+                        <label class="cq-label" for="blog-language">Language</label>
+                        <select id="blog-language" class="cq-select">
+                            <option value="General">General</option>
+                            <option value="Python">Python</option>
+                            <option value="Java">Java</option>
+                            <option value="C/C++">C/C++</option>
+                            <option value="Web">Web</option>
+                            <option value="JavaScript/TypeScript">JavaScript/TypeScript</option>
+                            <option value="SQL">SQL</option>
+                        </select>
+                    </div>
+                    <div class="cq-field">
+                        <label class="cq-label" for="blog-topic">Topic</label>
+                        <input id="blog-topic" type="text" class="cq-input" list="blog-topic-suggestions" placeholder="e.g., Fundamentals" />
+                        <datalist id="blog-topic-suggestions"></datalist>
+                    </div>
+                    <div class="cq-field">
+                        <label class="cq-label" for="blog-tags">Tags (comma-separated)</label>
+                        <input id="blog-tags" type="text" class="cq-input" placeholder="binary-search, loops, debugging" />
+                    </div>
+                </div>
+
+                <div class="create-grid-2">
+                    <div class="cq-field">
+                        <label class="cq-label" for="blog-summary">Summary (optional, max 400 chars)</label>
+                        <input id="blog-summary" type="text" class="cq-input" maxlength="400" placeholder="Short overview shown on the blogs feed..." />
+                    </div>
+                    <div class="cq-field">
+                        <label class="cq-label" for="blog-linked-qid">Linked Question ID (optional)</label>
+                        <input id="blog-linked-qid" type="text" class="cq-input" placeholder="24-char MongoDB Question ObjectId (optional)" />
+                    </div>
+                </div>
+                </div>
+
+                <div id="create-blog-editor" class="cq-field">
+                    <div class="editor-toolbar">
+                        <label class="cq-label" for="blog-markdown" style="margin: 0;">Markdown Body (min 120 chars, include at least one code snippet)</label>
+                    </div>
+                    <div class="cq-md-toolbar" role="toolbar" aria-label="Markdown formatting">
+                        <button type="button" class="cq-md-btn" data-md-action="heading" data-cq-tooltip="Heading" aria-label="Heading">H2</button>
+                        <button type="button" class="cq-md-btn" data-md-action="bold" data-cq-tooltip="Bold" aria-label="Bold"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg></span></button>
+                        <button type="button" class="cq-md-btn" data-md-action="italic" data-cq-tooltip="Italic" aria-label="Italic"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="4" x2="10" y2="4"/><line x1="14" y1="20" x2="5" y2="20"/><line x1="15" y1="4" x2="9" y2="20"/></svg></span></button>
+                        <button type="button" class="cq-md-btn" data-md-action="code" data-cq-tooltip="Inline Code" aria-label="Inline Code"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> Code</button>
+                        <button type="button" class="cq-md-btn" id="insert-code-btn" data-md-action="codeblock" data-cq-tooltip="Insert Code Block" aria-label="Insert Code Block"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span> Code Block</button>
+                        <button type="button" class="cq-md-btn" data-md-action="list" data-cq-tooltip="Bullet List" aria-label="Bullet List"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span> List</button>
+                        <button type="button" class="cq-md-btn" data-md-action="link" data-cq-tooltip="Insert Link" aria-label="Insert Link"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span> Link</button>
+                        <button type="button" id="toggle-preview-btn" class="cq-md-btn" style="margin-left: auto;">Live Preview</button>
+                    </div>
+                    <div id="blog-editor-split" class="cq-md-editor-split">
+                        <textarea id="blog-markdown" class="cq-textarea" rows="12" minlength="120" required placeholder="Explain the concept clearly and include a fenced code block (```python ... ```)..."></textarea>
+                        <div id="blog-preview-box" class="cq-card cq-card-subtle" hidden>
+                            <div class="cq-card-header"><strong>Markdown Preview</strong></div>
+                            <div id="blog-preview-content" class="cq-markdown-body"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="create-blog-submit" class="cq-flex-between" style="flex-wrap: wrap; gap: 0.75rem;">
+                    <span id="blog-char-hint" class="cq-muted" style="font-size: 0.85rem;">0 chars</span>
+                    <button type="submit" id="blog-submit-btn" class="cq-btn cq-btn-primary">Submit Blog for Verification</button>
+                </div>
+            </form>
+
+            <div id="blog-submit-result" hidden></div>
+        </section>
+
+        <!-- TAB 2: QUIZ BUILDER -->
+        <section id="tab-quiz" class="cq-card" role="tabpanel" aria-labelledby="studio-tab-quiz" hidden>
+            <div id="quiz-edit-banner" class="cq-card edit-banner" hidden>
+                <div class="cq-flex-between" style="flex-wrap: wrap; gap: 0.5rem;">
+                    <span>Editing existing quiz: <strong id="quiz-edit-title"></strong></span>
+                    <button type="button" id="cancel-quiz-edit-btn" class="cq-btn cq-btn-ghost cq-btn-sm">Cancel Edit</button>
+                </div>
+            </div>
+
+            <form id="quiz-form">
+                <div id="create-quiz-details">
+                <div class="create-grid-2">
+                    <div class="cq-field">
+                        <label class="cq-label" for="quiz-title">Quiz Title (5–160 characters)</label>
+                        <input id="quiz-title" type="text" class="cq-input" minlength="5" maxlength="160" required placeholder="e.g., Python List Comprehension Essentials" />
+                    </div>
+                    <div class="cq-field">
+                        <label class="cq-label" for="quiz-tags">Tags (comma-separated)</label>
+                        <input id="quiz-tags" type="text" class="cq-input" placeholder="lists, loops, comprehensions" />
+                    </div>
+                </div>
+
+                <div class="create-grid-3">
+                    <div class="cq-field">
+                        <label class="cq-label" for="quiz-language">Language</label>
+                        <select id="quiz-language" class="cq-select" required>
+                            <option value="Python">Python</option>
+                            <option value="Java">Java</option>
+                            <option value="C/C++">C/C++</option>
+                            <option value="Web">Web</option>
+                            <option value="JavaScript/TypeScript">JavaScript/TypeScript</option>
+                            <option value="SQL">SQL</option>
+                        </select>
+                    </div>
+                    <div class="cq-field">
+                        <label class="cq-label" for="quiz-tier">Tier</label>
+                        <select id="quiz-tier" class="cq-select">
+                            <option value="Basic">Basic</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="cq-field">
+                        <label class="cq-label" for="quiz-difficulty">Difficulty</label>
+                        <select id="quiz-difficulty" class="cq-select">
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="cq-field">
+                    <label class="cq-label" for="quiz-description">Description (max 600 chars)</label>
+                    <textarea id="quiz-description" class="cq-textarea" rows="2" maxlength="600" placeholder="What will players practice in this quiz?"></textarea>
+                </div>
+
+                <div class="cq-field">
+                    <label class="cq-row" style="gap: 0.55rem; align-items: center; cursor: pointer;">
+                        <input id="quiz-promote" type="checkbox" />
+                        <span>Promote approved questions to the Global Practice Pool (<code>promoteToGlobalPool</code>)</span>
+                    </label>
+                </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--cq-border); margin: 1.1rem 0;" />
+
+                <div id="create-quiz-questions">
+                <div class="cq-flex-between" style="flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+                    <h2 style="margin: 0; font-size: 1.15rem;">Questions (<span id="quiz-question-count">0</span> / 20)</h2>
+                    <div class="cq-row" style="gap: 0.45rem; flex-wrap: wrap;">
+                        <button type="button" class="cq-btn cq-btn-secondary cq-btn-sm" data-add-q="MCQ">+ Add MCQ</button>
+                        <button type="button" class="cq-btn cq-btn-secondary cq-btn-sm" data-add-q="FindTheBug">+ Add FindTheBug</button>
+                        <button type="button" class="cq-btn cq-btn-secondary cq-btn-sm" data-add-q="FillInBlank">+ Add FillInBlank</button>
+                    </div>
+                </div>
+
+                <div id="quiz-questions-builder"></div>
+                </div>
+
+                <div id="create-quiz-submit" class="cq-flex-between" style="margin-top: 1rem;">
+                    <span class="cq-muted" style="font-size: 0.85rem;">Every question requires an explanation (min 10 chars).</span>
+                    <button type="submit" id="quiz-submit-btn" class="cq-btn cq-btn-primary">Submit Quiz for Verification</button>
+                </div>
+            </form>
+
+            <div id="quiz-submit-result" hidden></div>
+        </section>
+
+        <!-- TAB 3: MY SUBMISSIONS -->
+        <section id="tab-submissions" role="tabpanel" aria-labelledby="studio-tab-submissions" hidden>
+            <div id="create-submissions-header" class="cq-flex-between" style="margin-bottom: 1rem;">
+                <h2 style="margin: 0; font-size: 1.2rem;">My Submissions</h2>
+                <button type="button" id="refresh-submissions-btn" class="cq-btn cq-btn-secondary cq-btn-sm">Refresh</button>
+            </div>
+            <div id="submissions-list">
+                <div class="cq-empty">Loading your submissions...</div>
+            </div>
+        </section>
+        </div>
+    </main>
+
+    <script src="/vendor/marked/marked.umd.js"></script>
+    <script src="/vendor/prismjs/components/prism-core.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-markup.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-css.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-clike.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-javascript.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-typescript.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-java.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-c.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-cpp.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-python.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-sql.min.js"></script>
+    <script src="/js/appShell.js"></script>
+    <script src="/js/create.js"></script>
+</body>
+</html>

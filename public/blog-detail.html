@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Article — Code Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/vendor/prismjs/themes/prism-tomorrow.min.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/design-system.css" />
+</head>
+<body>
+    <header id="cq-navbar"></header>
+
+    <main class="cq-page">
+        <div class="cq-container" style="max-width: 900px;">
+        <div style="margin-bottom: 1rem;">
+            <a href="/blogs" class="cq-btn cq-btn-ghost cq-btn-sm">
+                <span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span>
+                Back to Question Blogs
+            </a>
+        </div>
+
+        <div id="status-banner" class="cq-card blog-status-banner" hidden></div>
+
+        <article id="blog-article-container" class="cq-card">
+            <div class="cq-empty">Loading article...</div>
+        </article>
+
+        <section id="linked-question-container" class="cq-card linked-question-card" hidden></section>
+
+        <section id="blog-comments-section" class="cq-card cq-comments-section" hidden></section>
+        </div>
+    </main>
+
+    <script src="/vendor/prismjs/components/prism-core.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-markup.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-css.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-clike.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-javascript.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-typescript.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-java.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-c.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-cpp.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-python.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-sql.min.js"></script>
+    <script src="/js/appShell.js"></script>
+    <script src="/js/blog-detail.js"></script>
+</body>
+</html>

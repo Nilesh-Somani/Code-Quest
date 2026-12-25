@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community Quizzes — Code Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/design-system.css" />
+</head>
+<body>
+    <header id="cq-navbar"></header>
+
+    <main class="cq-page">
+        <div class="cq-container">
+        <div class="cq-flex-between" style="flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+            <div>
+                <h1 class="cq-section-title" style="margin-bottom: 0.25rem;">Community Quizzes</h1>
+                <p class="cq-muted" style="margin: 0;">Challenge yourself with player-built MCQs, Find-the-Bug, and Fill-in-the-Blank sets.</p>
+            </div>
+            <a href="/create/quiz" class="cq-btn cq-btn-primary">
+                <span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+                Create a Quiz
+            </a>
+        </div>
+
+        <section class="cq-card" style="margin-bottom: 1.25rem;">
+            <form id="quizzes-filter-form" class="quizzes-filter-bar">
+                <div class="cq-field" style="margin-bottom: 0;">
+                    <label class="cq-label" for="quiz-search">Search</label>
+                    <input id="quiz-search" type="search" class="cq-input" placeholder="Search title, tags..." />
+                </div>
+                <div class="cq-field" style="margin-bottom: 0;">
+                    <label class="cq-label" for="quiz-language">Language</label>
+                    <select id="quiz-language" class="cq-select">
+                        <option value="All">All</option>
+                        <option value="Java">Java</option>
+                        <option value="Python">Python</option>
+                        <option value="C/C++">C/C++</option>
+                        <option value="Web">Web</option>
+                        <option value="JavaScript/TypeScript">JavaScript/TypeScript</option>
+                        <option value="SQL">SQL</option>
+                    </select>
+                </div>
+                <div class="cq-field" style="margin-bottom: 0;">
+                    <label class="cq-label" for="quiz-tier">Tier</label>
+                    <select id="quiz-tier" class="cq-select">
+                        <option value="All">All</option>
+                        <option value="Basic">Basic</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="cq-field" style="margin-bottom: 0;">
+                    <label class="cq-label" for="quiz-difficulty">Difficulty</label>
+                    <select id="quiz-difficulty" class="cq-select">
+                        <option value="All">All</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+                <div class="cq-field" style="margin-bottom: 0;">
+                    <label class="cq-label" for="quiz-sort">Sort by</label>
+                    <select id="quiz-sort" class="cq-select">
+                        <option value="recent">Most Recent</option>
+                        <option value="top">Top Upvoted</option>
+                    </select>
+                </div>
+                <button type="submit" class="cq-btn cq-btn-secondary">Filter</button>
+            </form>
+        </section>
+
+        <div class="cq-flex-between" style="margin-bottom: 0.75rem;">
+            <span class="cq-pill" id="quizzes-total-pill">Loading...</span>
+        </div>
+
+        <section id="quizzes-grid" class="cq-grid-2" aria-live="polite">
+            <div class="cq-empty">Loading quizzes...</div>
+        </section>
+
+        <nav id="quizzes-pagination" class="quizzes-pagination" aria-label="Quiz pagination" hidden>
+            <button type="button" id="prev-page-btn" class="cq-btn cq-btn-secondary cq-btn-sm">Previous</button>
+            <span id="page-indicator" class="cq-pill">Page 1 of 1</span>
+            <button type="button" id="next-page-btn" class="cq-btn cq-btn-secondary cq-btn-sm">Next</button>
+        </nav>
+        </div>
+    </main>
+
+    <script src="/js/appShell.js"></script>
+    <script src="/js/quizzes.js"></script>
+</body>
+</html>

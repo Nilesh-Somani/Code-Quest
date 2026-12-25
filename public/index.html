@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home — Code Quest</title>
+    <meta name="description" content="Master Java, Python, C/C++, Web, JavaScript/TypeScript, and SQL through interactive RPG challenges, spaced repetition, daily quests, and community knowledge." />
+    <meta property="og:title" content="Code Quest — Gamified Coding Arena" />
+    <meta property="og:description" content="Interactive coding quests, bug hunts, code puzzles, spaced repetition review decks, and community developer blogs." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/vendor/prismjs/themes/prism-tomorrow.min.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/design-system.css" />
+</head>
+<body>
+    <header id="cq-navbar"></header>
+
+    <main class="cq-page">
+        <div class="cq-container cq-stack" style="gap: 2.25rem;">
+            <!-- Hero -->
+            <section class="cq-hero">
+                <div class="cq-grid-2" style="align-items: center; gap: 2rem;">
+                    <div>
+                        <span class="cq-badge cq-badge-accent"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="3" y1="19" x2="5" y2="21"/></svg></span> Gamified Engineering Mastery</span>
+                        <h1 class="cq-hero-title">Level Up Your Coding Craft Through Interactive Quests</h1>
+                        <p class="cq-hero-sub">
+                            Hunt bugs, assemble code puzzles, fill missing syntax, and sharpen memory with spaced repetition across 6 tracks — plus community quizzes and verified dev blogs.
+                        </p>
+                        <div class="cq-row">
+                            <a href="/play" class="cq-btn cq-btn-primary">Start Quest</a>
+                            <a href="/blogs" class="cq-btn cq-btn-secondary">Explore Blogs</a>
+                            <a href="/daily" class="cq-btn cq-btn-ghost">Daily Challenge (+50 XP)</a>
+                        </div>
+                        <div class="cq-row" style="margin-top: 1.4rem;">
+                            <span class="cq-pill"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span> Daily Streaks &amp; Combos</span>
+                            <span class="cq-pill"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span> Spaced Repetition Deck</span>
+                            <span class="cq-pill"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span> Live Leaderboards</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Sample Challenge Preview -->
+                    <div class="cq-card" id="sample-preview-card">
+                        <div class="cq-card-header">
+                            <div>
+                                <span class="cq-badge cq-badge-accent" id="sample-lang-badge">Live Challenge</span>
+                                <span class="cq-badge" id="sample-type-badge" style="margin-left: 0.35rem;">Preview</span>
+                            </div>
+                            <button type="button" class="cq-btn cq-btn-ghost cq-btn-sm" id="next-sample-btn"><span>Next Sample</span> <span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span></button>
+                        </div>
+                        <div id="sample-preview-body">
+                            <div class="cq-row" style="justify-content: center; padding: 2rem 0;">
+                                <span class="cq-spinner"></span>
+                                <span class="cq-muted">Loading live sample challenge...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="onboarding-next-step" class="cq-card cq-onboarding-card hidden" aria-label="Recommended Next Step"></section>
+
+            <!-- 6 Language Tracks -->
+            <section>
+                <div class="cq-flex-between" style="margin-bottom: 1rem;">
+                    <div>
+                        <h2 class="cq-section-title" style="margin-bottom: 0.2rem;">Choose Your Language Track</h2>
+                        <p class="cq-muted" style="margin: 0;">Jump straight into topic skill trees from Fundamentals to Concurrency, Async, and Indexing.</p>
+                    </div>
+                    <a href="/play" class="cq-btn cq-btn-secondary cq-btn-sm">Open Full Skill Tree →</a>
+                </div>
+                <div class="cq-grid-3" id="tracks-grid"></div>
+            </section>
+
+            <!-- Leaderboard & Verified Blogs -->
+            <section class="cq-grid-2" style="align-items: start;">
+                <div class="cq-card">
+                    <div class="cq-card-header">
+                        <h2 class="cq-section-title" style="margin: 0; display:flex; align-items:center; gap:0.45rem;"><span class="cq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span> Top 5 Adventurers</h2>
+                        <a href="/leaderboard" class="cq-btn cq-btn-ghost cq-btn-sm">View All →</a>
+                    </div>
+                    <div id="landing-leaderboard">
+                        <div class="cq-row" style="justify-content: center; padding: 1.5rem 0;">
+                            <span class="cq-spinner"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cq-card">
+                    <div class="cq-card-header">
+                        <h2 class="cq-section-title" style="margin: 0; display:flex; align-items:center; gap:0.45rem;"><span class="cq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span> Recent Verified Blogs</h2>
+                        <a href="/blogs" class="cq-btn cq-btn-ghost cq-btn-sm">Explore All →</a>
+                    </div>
+                    <div id="landing-blogs" class="cq-stack">
+                        <div class="cq-row" style="justify-content: center; padding: 1.5rem 0;">
+                            <span class="cq-spinner"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/vendor/prismjs/components/prism-core.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-markup.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-css.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-clike.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-javascript.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-typescript.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-java.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-c.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-cpp.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-python.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-sql.min.js"></script>
+    <script src="/js/appShell.js"></script>
+    <script src="/js/landing.js"></script>
+</body>
+</html>

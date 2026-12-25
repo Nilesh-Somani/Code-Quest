@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — Code Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/vendor/prismjs/themes/prism-tomorrow.min.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/design-system.css" />
+</head>
+<body>
+    <header id="cq-navbar"></header>
+
+    <main class="cq-page">
+        <div class="cq-container cq-stack" style="gap: 1.25rem;">
+            <div id="admin-workspace-tabs" class="cq-flex-between" style="flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <span class="cq-badge cq-badge-accent">
+                        <span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                        Admin Workspace
+                    </span>
+                    <h1 class="cq-section-title" style="margin: 0.35rem 0 0.2rem;">Moderation, AI Drafts &amp; Question Bank</h1>
+                    <p class="cq-muted" style="margin: 0;">Review community submissions, stage &amp; approve AI-generated drafts, and manage the live question database.</p>
+                </div>
+                <div class="cq-tabs" id="admin-tabs" role="tablist" aria-label="Admin workspace sections">
+                    <button type="button" id="admin-tab-queue" class="cq-tab active" data-panel="queue" role="tab" aria-selected="true" aria-controls="panel-queue">
+                        Moderation Queue (<span id="queue-tab-count">0</span>)
+                    </button>
+                    <button type="button" id="admin-tab-ai" class="cq-tab" data-panel="ai" role="tab" aria-selected="false" aria-controls="panel-ai">
+                        AI Generator &amp; Drafts (<span id="drafts-tab-count">0</span>)
+                    </button>
+                    <button type="button" id="admin-tab-questions" class="cq-tab" data-panel="questions" role="tab" aria-selected="false" aria-controls="panel-questions">
+                        Questions Database
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL 1: MODERATION QUEUE -->
+            <section id="panel-queue" role="tabpanel" aria-labelledby="admin-tab-queue">
+                <div class="cq-flex-between" style="flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+                    <div class="cq-row" style="gap: 0.5rem; flex-wrap: wrap;">
+                        <button type="button" class="cq-btn cq-btn-secondary cq-btn-sm is-active" data-queue-filter="all">All Pending</button>
+                        <button type="button" class="cq-btn cq-btn-ghost cq-btn-sm" data-queue-filter="blog">Blogs (<span id="queue-blogs-count">0</span>)</button>
+                        <button type="button" class="cq-btn cq-btn-ghost cq-btn-sm" data-queue-filter="quiz">Quizzes (<span id="queue-quizzes-count">0</span>)</button>
+                    </div>
+                    <button type="button" id="refresh-queue-btn" class="cq-btn cq-btn-secondary cq-btn-sm">
+                        <span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
+                        Refresh Queue
+                    </button>
+                </div>
+
+                <div id="moderation-queue-list">
+                    <div class="cq-empty">Loading moderation queue...</div>
+                </div>
+            </section>
+
+            <!-- SHARED POOL HEALTH STATS (shown on AI & Questions tabs) -->
+            <section id="pool-health-section" class="cq-stack" style="gap: 0.85rem;" hidden>
+                <div class="cq-flex-between">
+                    <h2 class="cq-section-title" style="margin: 0; font-size: 1.15rem;">Pool Health Stats</h2>
+                    <button type="button" id="refresh-stats-btn" class="cq-btn cq-btn-secondary cq-btn-sm">
+                        <span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
+                        Refresh Stats
+                    </button>
+                </div>
+                <div id="pool-summary-cards" class="admin-grid-4"></div>
+                <details class="cq-details" id="pool-breakdown-details">
+                    <summary>View Detailed Pool Breakdown by Language, Tier, Difficulty &amp; Type</summary>
+                    <div style="margin-top: 0.85rem;">
+                        <div class="cq-row" style="margin-bottom: 0.75rem; justify-content: flex-end;">
+                            <select id="stats-lang-filter" class="cq-select" style="max-width: 200px;" aria-label="Filter pool breakdown by language">
+                                <option value="All">All Languages</option>
+                                <option value="Python">Python</option>
+                                <option value="Java">Java</option>
+                                <option value="C/C++">C/C++</option>
+                                <option value="Web">Web</option>
+                                <option value="JavaScript/TypeScript">JavaScript/TypeScript</option>
+                                <option value="SQL">SQL</option>
+                            </select>
+                        </div>
+                        <div id="pool-breakdown-table" class="cq-table-wrap">
+                            <div class="cq-empty">Loading question stats...</div>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- PANEL 2: AI GENERATOR & APPROVAL QUEUE -->
+            <section id="panel-ai" class="cq-stack" style="gap: 1.25rem;" role="tabpanel" aria-labelledby="admin-tab-ai" hidden>
+                <section id="ai-generate-card" class="cq-card">
+                    <div class="cq-card-header cq-flex-between">
+                        <div>
+                            <h2 class="cq-section-title" style="margin: 0; font-size: 1.15rem;">Generate Validated AI Draft Batch</h2>
+                            <p class="cq-muted" style="margin: 0.2rem 0 0; font-size: 0.85rem;">AI questions are staged into <strong>QuestionDraft</strong> for review before entering the live Question pool.</p>
+                        </div>
+                        <span class="cq-badge cq-badge-accent">Staged Approval</span>
+                    </div>
+                    <form id="ai-generate-form" class="admin-form-grid">
+                        <div class="cq-field" style="margin-bottom: 0;">
+                            <label class="cq-label" for="gen-language">Language</label>
+                            <select id="gen-language" class="cq-select" required>
+                                <option value="Python">Python</option>
+                                <option value="Java">Java</option>
+                                <option value="C/C++">C/C++</option>
+                                <option value="Web">Web</option>
+                                <option value="JavaScript/TypeScript">JavaScript/TypeScript</option>
+                                <option value="SQL">SQL</option>
+                            </select>
+                        </div>
+                        <div class="cq-field" style="margin-bottom: 0;">
+                            <label class="cq-label" for="gen-tier">Tier</label>
+                            <select id="gen-tier" class="cq-select">
+                                <option value="Basic">Basic</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <div class="cq-field" style="margin-bottom: 0;">
+                            <label class="cq-label" for="gen-difficulty">Difficulty</label>
+                            <select id="gen-difficulty" class="cq-select">
+                                <option value="Easy">Easy</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Hard">Hard</option>
+                            </select>
+                        </div>
+                        <div class="cq-field" style="margin-bottom: 0;">
+                            <label class="cq-label" for="gen-topic">Topic</label>
+                            <input id="gen-topic" type="text" class="cq-input" list="gen-topic-suggestions" value="Fundamentals" required />
+                            <datalist id="gen-topic-suggestions"></datalist>
+                        </div>
+                        <div class="cq-field" style="margin-bottom: 0;">
+                            <label class="cq-label" for="gen-type">Question Type</label>
+                            <select id="gen-type" class="cq-select">
+                                <option value="MCQ">MCQ</option>
+                                <option value="FindTheBug">FindTheBug</option>
+                                <option value="FillInBlank">FillInBlank</option>
+                                <option value="Puzzle">Puzzle</option>
+                                <option value="CodeChallenge">CodeChallenge</option>
+                                <option value="Promotional">Promotional</option>
+                            </select>
+                        </div>
+                        <div class="cq-field" style="margin-bottom: 0;">
+                            <label class="cq-label" for="gen-count">Count (1–20)</label>
+                            <input id="gen-count" type="number" class="cq-input" min="1" max="20" value="5" required />
+                        </div>
+                        <button type="submit" id="gen-submit-btn" class="cq-btn cq-btn-primary">
+                            <span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg></span>
+                            Generate Drafts
+                        </button>
+                    </form>
+                    <div id="gen-result-box" style="margin-top: 1rem;" hidden></div>
+                </section>
+
+                <section id="ai-drafts-card" class="cq-card">
+                    <div class="cq-card-header cq-flex-between">
+                        <div>
+                            <h2 class="cq-section-title" style="margin: 0; font-size: 1.15rem;">AI Staged Drafts Queue</h2>
+                            <p class="cq-muted" style="margin: 0.2rem 0 0; font-size: 0.84rem;">Preview, edit, approve into the live Question bank, or reject staged AI drafts.</p>
+                        </div>
+                    </div>
+                    <div id="drafts-datatable"></div>
+                </section>
+            </section>
+
+            <!-- PANEL 3: QUESTIONS DATABASE (FULL CRUD) -->
+            <section id="panel-questions" class="cq-stack" style="gap: 1.25rem;" role="tabpanel" aria-labelledby="admin-tab-questions" hidden>
+                <section class="cq-card">
+                    <div class="cq-card-header cq-flex-between">
+                        <div>
+                            <h2 class="cq-section-title" style="margin: 0; font-size: 1.15rem;">Questions Database</h2>
+                            <p class="cq-muted" style="margin: 0.2rem 0 0; font-size: 0.84rem;">Search, filter, sort, create, edit, and delete live challenges across all 6 types.</p>
+                        </div>
+                    </div>
+                    <div id="questions-datatable"></div>
+                </section>
+            </section>
+        </div>
+    </main>
+
+    <script src="/vendor/prismjs/components/prism-core.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-markup.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-css.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-clike.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-javascript.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-typescript.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-java.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-c.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-cpp.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-python.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-sql.min.js"></script>
+    <script src="/js/appShell.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

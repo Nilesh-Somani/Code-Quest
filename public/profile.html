@@ -1,50 +1,226 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="">
-
+<html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>🧙‍♂️ Code Quest | Player Profile</title>
-    <link rel="stylesheet" href="./css/reset.css" />
-    <link rel="stylesheet" href="./css/layout.css" />
-    <link rel="stylesheet" href="./css/overlays.css" />
-    <link rel="stylesheet" href="./css/utilities.css" />
-    <link rel="stylesheet" href="./css/profile.css" />
-    <link rel="stylesheet" href="./css/variables.css" />
-    <script src="https://kit.fontawesome.com/7a841d6ef4.js" crossorigin="anonymous"></script>
+    <title>Account Settings — Code Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/design-system.css" />
 </head>
-
 <body>
-    <div class="top-bar">
-        <div class="site-title">🧠 Code Quest</div>
-        <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
-    </div>
+    <header id="cq-navbar"></header>
 
-    <!-- Popup Overlay -->
-    <div id="popup-overlay" class="overlay hidden"></div>
+    <main class="cq-page">
+        <div class="cq-container" style="max-width: 920px;">
+            <section id="settings-account-header" class="cq-card" style="margin-bottom: 1.5rem;">
+                <div class="cq-empty">Loading account settings...</div>
+            </section>
 
-    <main class="profile-page">
-        <div class="profile-card">
-            <div class="avatar">
-                <i class="fas fa-user-astronaut"></i>
-            </div>
-            <h1>Player Profile</h1>
-            <div class="stats">
-                <p><strong>Email:</strong> <span id="player-email">Loading...</span></p>
-                <p><strong>Language:</strong> <span id="player-lang">Loading...</span></p>
-                <p><strong>Tier Progress:</strong> <span id="player-tier">Loading...</span></p>
-                <p><strong>Difficulty Progress:</strong> <span id="player-diff">Loading...</span></p>
-            </div>
-            <div class="btn-group">
-                <button onclick="window.location.href='/game'">🎮 Continue Game</button>
-                <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            <div id="settings-content" class="cq-section-stack" hidden>
+                <!-- Section 1: Profile & Avatar -->
+                <section id="section-account" class="cq-section-block" data-nav-label="Profile">
+                    <div class="cq-section-header">
+                        <div class="cq-section-header-text">
+                            <h2 class="cq-section-title">Profile &amp; Avatar</h2>
+                            <p class="cq-section-subtitle">Customize your public display name, circular avatar, and coder bio.</p>
+                        </div>
+                        <span class="cq-pill">Public Identity</span>
+                    </div>
+
+                    <div class="cq-card">
+                        <form id="settings-form" novalidate>
+                            <div class="cq-field">
+                                <label class="cq-label" for="settings-display-name">Display Name (max 40 chars)</label>
+                                <input
+                                    id="settings-display-name"
+                                    type="text"
+                                    class="cq-input"
+                                    maxlength="40"
+                                    placeholder="How your name appears across Code Quest"
+                                    required
+                                />
+                            </div>
+
+                            <div class="cq-field">
+                                <label class="cq-label">Avatar</label>
+                                <input id="settings-avatar" type="hidden" value="default_coder" />
+
+                                <div class="cq-avatar-picker">
+                                    <div class="cq-avatar-preview-row">
+                                        <div id="avatar-picker-preview" class="settings-avatar-lg" aria-hidden="true"></div>
+                                        <div style="min-width: 0; flex: 1;">
+                                            <div id="avatar-preview-label" style="font-weight: 700; font-size: 0.95rem;">Preset: Coder</div>
+                                            <div id="avatar-preview-hint" class="cq-muted" style="font-size: 0.82rem; word-break: break-all;">Choose a preset, enter 1 emoji, upload an image, or paste an HTTPS link.</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="cq-avatar-tabs" role="tablist" aria-label="Avatar selection modes">
+                                        <button type="button" class="cq-avatar-tab is-active" role="tab" aria-selected="true" data-avatar-tab="presets">Presets</button>
+                                        <button type="button" class="cq-avatar-tab" role="tab" aria-selected="false" data-avatar-tab="emoji">Custom Emoji</button>
+                                        <button type="button" class="cq-avatar-tab" role="tab" aria-selected="false" data-avatar-tab="image">Image (Cloudinary / Link)</button>
+                                    </div>
+
+                                    <div id="avatar-panel-presets" class="cq-avatar-panel" role="tabpanel">
+                                        <div id="settings-avatar-presets" class="avatar-picker" role="group" aria-label="Avatar presets" style="margin-bottom: 0;"></div>
+                                    </div>
+
+                                    <div id="avatar-panel-emoji" class="cq-avatar-panel" role="tabpanel" hidden>
+                                        <div class="cq-row" style="gap: 0.5rem; align-items: stretch;">
+                                            <input
+                                                id="avatar-emoji-input"
+                                                type="text"
+                                                class="cq-input"
+                                                maxlength="32"
+                                                placeholder="Paste 1 emoji (e.g. 🚀)"
+                                                autocomplete="off"
+                                                style="flex: 1; min-width: 180px;"
+                                            />
+                                            <button type="button" id="avatar-emoji-apply-btn" class="cq-btn cq-btn-secondary">Use Emoji</button>
+                                        </div>
+                                        <div id="avatar-emoji-feedback" class="cq-muted" style="font-size: 0.82rem; margin-top: 0.45rem;">
+                                            Enter strictly 1 emoji character. Plain text or multiple emojis are not allowed.
+                                        </div>
+                                    </div>
+
+                                    <div id="avatar-panel-image" class="cq-avatar-panel" role="tabpanel" hidden>
+                                        <div id="avatar-upload-dropzone" class="cq-avatar-upload-box" tabindex="0" role="button" aria-label="Upload avatar image file">
+                                            <input id="avatar-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+                                            <span class="cq-icon cq-icon-lg" style="font-size: 1.5rem; color: var(--cq-accent);" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+                                            <div style="font-weight: 600; color: var(--cq-text);">Upload an image from your device</div>
+                                            <div class="cq-muted" style="font-size: 0.8rem;">PNG, JPEG, WebP, or GIF · Auto-resized up to 512×512 (max 2 MB)</div>
+                                            <button type="button" id="avatar-choose-file-btn" class="cq-btn cq-btn-secondary cq-btn-sm" style="margin-top: 0.25rem;">Choose Image File</button>
+                                        </div>
+                                        <div id="avatar-upload-status" class="cq-muted" style="font-size: 0.82rem; margin-top: 0.5rem;" aria-live="polite"></div>
+
+                                        <div style="margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px solid var(--cq-border);">
+                                            <label class="cq-label" for="avatar-url-input" style="margin-bottom: 0.35rem; display: block;">Or paste an HTTPS Image Link</label>
+                                            <div class="cq-row" style="gap: 0.5rem; align-items: stretch;">
+                                                <input
+                                                    id="avatar-url-input"
+                                                    type="url"
+                                                    class="cq-input"
+                                                    maxlength="500"
+                                                    placeholder="https://res.cloudinary.com/.../avatar.png"
+                                                    style="flex: 1; min-width: 200px;"
+                                                />
+                                                <button type="button" id="avatar-url-preview-btn" class="cq-btn cq-btn-secondary">Preview Link</button>
+                                                <button type="button" id="avatar-url-apply-btn" class="cq-btn cq-btn-primary">Apply</button>
+                                            </div>
+                                            <div id="avatar-url-feedback" class="cq-muted" style="font-size: 0.82rem; margin-top: 0.4rem;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="cq-field">
+                                <div class="cq-flex-between">
+                                    <label class="cq-label" for="settings-bio">Bio (max 240 chars)</label>
+                                    <span id="settings-bio-count" class="cq-muted" style="font-size: 0.82rem;">0 / 240</span>
+                                </div>
+                                <textarea
+                                    id="settings-bio"
+                                    class="cq-textarea"
+                                    rows="3"
+                                    maxlength="240"
+                                    placeholder="Tell the community what languages and topics you enjoy..."
+                                ></textarea>
+                            </div>
+
+                            <div class="cq-flex-between" style="margin-top: 1.25rem;">
+                                <span class="cq-muted" style="font-size: 0.84rem;">Changes sync to your public profile and navbar session.</span>
+                                <button type="submit" id="save-settings-btn" class="cq-btn cq-btn-primary">Save Settings</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Section 2: Appearance -->
+                <section id="section-appearance" class="cq-section-block" data-nav-label="Appearance">
+                    <div class="cq-section-header">
+                        <div class="cq-section-header-text">
+                            <h2 class="cq-section-title">Appearance</h2>
+                            <p class="cq-section-subtitle">Choose your preferred color theme across all Code Quest pages.</p>
+                        </div>
+                        <span class="cq-pill">Theme</span>
+                    </div>
+
+                    <div class="cq-card">
+                        <div class="settings-theme-row" style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+                            <div>
+                                <label class="cq-label" for="settings-theme-select" style="display: block; margin-bottom: 0.15rem;">Theme Preference</label>
+                                <span id="settings-theme-status" class="cq-muted" style="font-size: 0.84rem;">Follows browser or OS preference</span>
+                            </div>
+                            <select id="settings-theme-select" class="cq-select" style="max-width: 240px;" aria-label="Theme preference">
+                                <option value="system">Browser / System Default</option>
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Security & Password -->
+                <section id="section-security" class="cq-section-block" data-nav-label="Security">
+                    <div class="cq-section-header">
+                        <div class="cq-section-header-text">
+                            <h2 class="cq-section-title">Security &amp; Password</h2>
+                            <p class="cq-section-subtitle">Manage email verification status and update your account password.</p>
+                        </div>
+                        <span id="email-verified-pill" class="cq-badge cq-badge-success hidden"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span> Email Verified</span>
+                    </div>
+
+                    <div id="email-verify-banner" class="cq-alert cq-alert-warn hidden" style="margin-bottom: 1rem;">
+                        <div class="cq-flex-between" style="flex-wrap: wrap; gap: 0.65rem;">
+                            <span><strong>Email not verified yet.</strong> Verify your email to secure password recovery.</span>
+                            <button type="button" id="resend-verify-btn" class="cq-btn cq-btn-secondary cq-btn-sm">Resend Verification Email</button>
+                        </div>
+                    </div>
+
+                    <div class="cq-card">
+                        <form id="change-password-form" novalidate>
+                            <div class="cq-field">
+                                <label class="cq-label" for="current-password">Current Password</label>
+                                <input id="current-password" name="currentPassword" type="password" class="cq-input" autocomplete="current-password" required />
+                            </div>
+                            <div class="cq-grid-2">
+                                <div class="cq-field">
+                                    <label class="cq-label" for="new-password">New Password</label>
+                                    <input id="new-password" name="newPassword" type="password" class="cq-input" autocomplete="new-password" minlength="6" required />
+                                </div>
+                                <div class="cq-field">
+                                    <label class="cq-label" for="confirm-new-password">Confirm New Password</label>
+                                    <input id="confirm-new-password" name="confirmNewPassword" type="password" class="cq-input" autocomplete="new-password" minlength="6" required />
+                                </div>
+                            </div>
+                            <div class="cq-flex-between">
+                                <span class="cq-muted" style="font-size: 0.84rem;">Use at least 6 characters.</span>
+                                <button type="submit" id="change-password-btn" class="cq-btn cq-btn-secondary">Update Password</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Section 4: Account Actions -->
+                <section id="section-links" class="cq-section-block" data-nav-label="Actions">
+                    <div class="cq-section-header">
+                        <div class="cq-section-header-text">
+                            <h2 class="cq-section-title">Account Actions</h2>
+                            <p class="cq-section-subtitle">Jump to your Coder Profile, Weekly Diagnostic, Review Deck, or sign out.</p>
+                        </div>
+                    </div>
+
+                    <div class="cq-card">
+                        <div id="quick-actions-list" class="settings-actions-list"></div>
+                    </div>
+                </section>
             </div>
         </div>
     </main>
 
-    <script src="./js/theme.js"></script>
-    <script src="./js/popup.js"></script>
-    <script src="./js/profile.js"></script>
+    <script src="/js/appShell.js"></script>
+    <script src="/js/profile.js"></script>
 </body>
-
 </html>

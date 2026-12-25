@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leaderboard — Code Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/design-system.css" />
+</head>
+<body>
+    <header id="cq-navbar"></header>
+
+    <main class="cq-page">
+        <div class="cq-container">
+        <div class="cq-flex-between" style="flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+            <div>
+                <h1 class="cq-section-title" style="margin-bottom: 0.25rem;">Leaderboard</h1>
+                <p class="lb-muted" style="margin: 0;">Compete globally, in weekly sprints, or by programming language.</p>
+            </div>
+            <div class="cq-tabs" id="scope-tabs" role="tablist" aria-label="Leaderboard scope">
+                <button type="button" id="lb-tab-global" class="cq-tab active" data-scope="global" role="tab" aria-selected="true" aria-controls="rankings-section">Global All-Time</button>
+                <button type="button" id="lb-tab-weekly" class="cq-tab" data-scope="weekly" role="tab" aria-selected="false" aria-controls="rankings-section">Weekly Sprint</button>
+                <button type="button" id="lb-tab-language" class="cq-tab" data-scope="language" role="tab" aria-selected="false" aria-controls="rankings-section">By Language</button>
+                <button type="button" id="lb-tab-elo" class="cq-tab" data-scope="elo" role="tab" aria-selected="false" aria-controls="rankings-section">Duel ELO</button>
+            </div>
+        </div>
+
+        <div id="language-filter-bar" class="lb-lang-bar" hidden>
+            <label for="language-select" class="cq-label" style="margin: 0;">Language</label>
+            <select id="language-select" class="cq-select" style="max-width: 240px;" aria-label="Filter leaderboard by language">
+                <option value="Python">Python</option>
+                <option value="Java">Java</option>
+                <option value="C/C++">C/C++</option>
+                <option value="Web">Web</option>
+                <option value="JavaScript/TypeScript">JavaScript/TypeScript</option>
+                <option value="SQL">SQL</option>
+            </select>
+        </div>
+
+        <section id="podium-section" class="lb-podium" aria-label="Top 3 players"></section>
+
+        <section id="rankings-section" class="cq-card" role="tabpanel" aria-labelledby="lb-tab-global">
+            <div class="cq-card-header cq-flex-between">
+                <h2 class="cq-section-title" id="table-heading" style="margin: 0; font-size: 1.1rem;">Rankings</h2>
+                <span class="cq-pill" id="player-count-pill">0 players</span>
+            </div>
+            <div id="leaderboard-body" class="lb-table-wrap">
+                <div class="cq-empty">Loading leaderboard...</div>
+            </div>
+        </section>
+
+        <aside id="your-rank-card" class="cq-card lb-sticky-rank" hidden aria-label="Your current rank">
+            <div class="lb-sticky-inner">
+                <div class="lb-sticky-meta">
+                    <span class="cq-badge cq-badge-accent" id="your-rank-pos">#-</span>
+                    <strong id="your-rank-name" style="overflow: hidden; text-overflow: ellipsis;">Your Rank</strong>
+                    <span class="lb-sticky-sep" aria-hidden="true">·</span>
+                    <span class="lb-muted" id="your-rank-title" style="overflow: hidden; text-overflow: ellipsis;">Apprentice Coder</span>
+                </div>
+                <div class="cq-row" style="gap: 0.65rem; align-items: center; flex-wrap: nowrap; flex-shrink: 0;">
+                    <span class="lb-score" id="your-rank-score">0 XP</span>
+                    <a id="your-profile-link" href="/profile" class="cq-btn cq-btn-secondary cq-btn-sm">View Profile</a>
+                </div>
+            </div>
+        </aside>
+        </div>
+    </main>
+
+    <script src="/js/appShell.js"></script>
+    <script src="/js/leaderboard.js"></script>
+</body>
+</html>

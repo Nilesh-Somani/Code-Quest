@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1v1 Duels — Code Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/vendor/prismjs/themes/prism-tomorrow.min.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/design-system.css" />
+</head>
+<body>
+    <header id="cq-navbar"></header>
+
+    <main class="cq-page">
+        <div class="cq-container cq-stack" style="gap: 1.5rem;">
+            <!-- LOBBY VIEW -->
+            <section id="duel-lobby-view" class="cq-stack" style="gap: 1.25rem;">
+                <div class="cq-flex-between">
+                    <div>
+                        <span class="cq-badge cq-badge-accent"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> Real-Time 1v1 Arena</span>
+                        <h1 class="cq-section-title" style="margin: 0.4rem 0 0.2rem; font-size: 1.75rem;">1v1 Timed Coding Duels</h1>
+                        <p class="cq-muted" style="margin: 0;">Race against live players, challenge friends in private rooms, or sprint against the Code Quest Bot across 5 rapid-fire challenges.</p>
+                    </div>
+                    <div class="cq-row" style="gap: 0.5rem;">
+                        <span class="cq-pill cq-elo-pill" id="duel-your-elo"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span> <span>1200 ELO</span></span>
+                        <span class="cq-pill" id="duel-socket-status">Connecting...</span>
+                    </div>
+                </div>
+
+                <!-- Language & Tier Config -->
+                <div id="duel-config-section" class="cq-card">
+                    <div class="cq-grid-3" style="align-items: end;">
+                        <div class="cq-field" style="margin-bottom: 0;">
+                            <label class="cq-label" for="duel-language">Language</label>
+                            <select id="duel-language" class="cq-select">
+                                <option value="Python">Python</option>
+                                <option value="Java">Java</option>
+                                <option value="C/C++">C/C++</option>
+                                <option value="Web">Web</option>
+                                <option value="JavaScript/TypeScript">JavaScript/TypeScript</option>
+                                <option value="SQL">SQL</option>
+                            </select>
+                        </div>
+                        <div class="cq-field" style="margin-bottom: 0;">
+                            <label class="cq-label" for="duel-tier">Tier</label>
+                            <select id="duel-tier" class="cq-select">
+                                <option value="Basic">Basic</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <div class="cq-field" style="margin-bottom: 0;">
+                            <label class="cq-label" for="duel-mode-select">Duel Mode</label>
+                            <select id="duel-mode-select" class="cq-select">
+                                <option value="standard">Fast Sprint (5 Qs · 2m)</option>
+                                <option value="algorithm">Algorithm Duel (2 CodeChallenges · 5m)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Queue / Room Status Banner -->
+                <div id="duel-waiting-card" class="cq-card hidden">
+                    <div class="cq-flex-between" style="flex-wrap: wrap; gap: 1rem;">
+                        <div class="cq-row" style="gap: 0.75rem;">
+                            <span class="duel-pulse-dot" aria-hidden="true"></span>
+                            <div>
+                                <div style="font-weight: 800;" id="duel-waiting-title">Searching for opponent...</div>
+                                <div class="cq-muted" style="font-size: 0.85rem;" id="duel-waiting-sub">Elapsed: 0s</div>
+                            </div>
+                        </div>
+                        <div class="cq-row" style="gap: 0.5rem;">
+                            <div id="duel-room-code-wrap" class="cq-row hidden" style="gap: 0.5rem;">
+                                <span class="cq-duel-room-code" id="duel-room-code-display">------</span>
+                                <button type="button" class="cq-btn cq-btn-secondary cq-btn-sm" id="duel-copy-code-btn">Copy Code</button>
+                            </div>
+                            <button type="button" class="cq-btn cq-btn-danger cq-btn-sm" id="duel-cancel-wait-btn">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Duel Modes -->
+                <div id="duel-modes-section" class="cq-grid-3">
+                    <!-- Mode 1: Find Live Opponent -->
+                    <article class="cq-card cq-card-interactive duel-mode-card">
+                        <div>
+                            <span class="cq-badge cq-badge-accent">Matchmaking</span>
+                            <h2 style="margin: 0.6rem 0 0.35rem; font-size: 1.15rem;">Find Live Opponent</h2>
+                            <p class="cq-muted" style="margin: 0; font-size: 0.9rem;">Enter the live matchmaking queue for your chosen language and tier.</p>
+                        </div>
+                        <button type="button" class="cq-btn cq-btn-primary" id="duel-find-btn"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="3" y1="19" x2="5" y2="21"/></svg></span> <span>Find Opponent</span></button>
+                    </article>
+
+                    <!-- Mode 2: Private Room -->
+                    <article class="cq-card cq-card-interactive duel-mode-card">
+                        <div>
+                            <span class="cq-badge">Friends</span>
+                            <h2 style="margin: 0.6rem 0 0.35rem; font-size: 1.15rem;">Private Room</h2>
+                            <p class="cq-muted" style="margin: 0 0 0.75rem; font-size: 0.9rem;">Create a 6-character invite code or join a friend's duel room.</p>
+                            <form id="duel-join-room-form" class="cq-row" style="gap: 0.45rem; flex-wrap: wrap; min-width: 0;">
+                                <input
+                                    type="text"
+                                    id="duel-room-input"
+                                    class="cq-input"
+                                    maxlength="6"
+                                    placeholder="CODE"
+                                    style="font-family: var(--cq-mono); text-transform: uppercase; letter-spacing: 0.1em; min-width: 0; flex: 1 1 120px;"
+                                    required
+                                />
+                                <button type="submit" class="cq-btn cq-btn-secondary">Join</button>
+                            </form>
+                        </div>
+                        <button type="button" class="cq-btn cq-btn-secondary" id="duel-create-room-btn"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> <span>Create Private Room</span></button>
+                    </article>
+
+                    <!-- Mode 3: Timed Bot Sprint -->
+                    <article class="cq-card cq-card-interactive duel-mode-card">
+                        <div>
+                            <span class="cq-badge cq-badge-success">Instant Practice</span>
+                            <h2 style="margin: 0.6rem 0 0.35rem; font-size: 1.15rem;">Timed Bot Sprint</h2>
+                            <p class="cq-muted" style="margin: 0; font-size: 0.9rem;">Test your speed anytime against an adaptive AI duel bot with zero waiting.</p>
+                        </div>
+                        <button type="button" class="cq-btn cq-btn-primary" id="duel-bot-btn"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> <span>Start Bot Sprint</span></button>
+                    </article>
+                </div>
+
+                <!-- Recent Duels History -->
+                <section id="duel-history-section" class="cq-card">
+                    <div class="cq-card-header cq-flex-between">
+                        <div>
+                            <h2 class="cq-section-title" style="margin: 0; font-size: 1.15rem;">Recent Duels History</h2>
+                            <p class="cq-muted" style="margin: 0.15rem 0 0; font-size: 0.84rem;">Your completed 1v1 matches, scores, and XP rewards.</p>
+                        </div>
+                    </div>
+                    <div id="duels-history-table"></div>
+                </section>
+            </section>
+
+            <!-- LIVE ARENA VIEW -->
+            <section id="duel-arena-view" class="cq-stack hidden" style="gap: 1.15rem;">
+                <!-- Split Scoreboard -->
+                <div class="cq-duel-scoreboard">
+                    <div class="cq-duel-player">
+                        <div class="cq-row" style="gap: 0.45rem;">
+                            <strong id="duel-you-name">You</strong>
+                            <span class="cq-badge" id="duel-you-elo">1200 ELO</span>
+                            <span class="cq-badge cq-badge-accent" id="duel-you-score">0 pts</span>
+                        </div>
+                        <div class="cq-duel-pips" id="duel-you-pips"></div>
+                    </div>
+
+                    <div class="cq-duel-vs">
+                        <span class="cq-badge" id="duel-q-counter">Q 1 / 5</span>
+                        <div class="cq-duel-timer-num" id="duel-timer-num">30s</div>
+                        <button type="button" class="cq-btn cq-btn-ghost cq-btn-sm" id="duel-forfeit-btn">Forfeit</button>
+                    </div>
+
+                    <div class="cq-duel-player is-opponent">
+                        <div class="cq-row" style="gap: 0.45rem;">
+                            <span class="cq-badge" id="duel-opp-score">0 pts</span>
+                            <span class="cq-badge" id="duel-opp-elo">1200 ELO</span>
+                            <strong id="duel-opp-name">Opponent</strong>
+                        </div>
+                        <div class="cq-duel-pips" id="duel-opp-pips"></div>
+                    </div>
+                </div>
+
+                <!-- Countdown Progress Bar -->
+                <div class="cq-progress-track">
+                    <div class="cq-progress-fill" id="duel-timer-bar" style="width: 100%;"></div>
+                </div>
+
+                <!-- Duel Question Card -->
+                <article class="cq-card cq-stack" style="gap: 1rem;">
+                    <div class="cq-flex-between">
+                        <div class="cq-row" style="gap: 0.4rem;">
+                            <span class="cq-badge cq-badge-accent" id="duel-q-lang">Python</span>
+                            <span class="cq-badge" id="duel-q-type">MCQ</span>
+                        </div>
+                        <span class="cq-muted" style="font-size: 0.86rem;" id="duel-q-topic">Fundamentals</span>
+                    </div>
+
+                    <div id="duel-question-body"></div>
+                    <div id="duel-round-feedback" class="cq-explanation-drawer hidden"></div>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/vendor/prismjs/components/prism-core.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-markup.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-css.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-clike.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-javascript.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-typescript.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-java.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-c.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-cpp.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-python.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-sql.min.js"></script>
+    <script src="/vendor/sortablejs/Sortable.min.js"></script>
+    <script src="/js/appShell.js"></script>
+    <script src="/js/duels.js"></script>
+</body>
+</html>

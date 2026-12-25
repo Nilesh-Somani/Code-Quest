@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coder Profile — Code Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/design-system.css" />
+</head>
+<body>
+    <header id="cq-navbar"></header>
+
+    <main class="cq-page">
+        <div class="cq-container cq-section-stack" style="max-width: 1020px;">
+            <!-- Section 1: Overview & Hero -->
+            <section id="section-overview" class="cq-section-block" data-nav-label="Overview">
+                <div id="profile-hero-card" class="cq-card">
+                    <div class="cq-empty">Loading profile...</div>
+                </div>
+            </section>
+
+            <!-- Section 2: Owner-only Weekly Weak-Topic Diagnostic -->
+            <section id="section-diagnostic" class="cq-section-block" data-nav-label="Diagnostic" hidden>
+                <div id="profile-diagnostic-card" class="cq-card cq-diagnostic-card">
+                    <div class="cq-card-header cq-flex-between">
+                        <div>
+                            <h2 class="cq-section-title" style="margin: 0; font-size: 1.15rem;">Weekly Weak-Topic Diagnostic</h2>
+                            <p class="cq-muted" style="margin: 0.15rem 0 0; font-size: 0.84rem;">Personalized recommendations from your recent practice failures.</p>
+                        </div>
+                        <button type="button" id="refresh-diagnostic-btn" class="cq-btn cq-btn-secondary cq-btn-sm"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span> Refresh</button>
+                    </div>
+                    <div id="profile-diagnostic-body">
+                        <div class="cq-muted">Loading weekly diagnostic...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Language Mastery -->
+            <section id="section-mastery" class="cq-section-block" data-nav-label="Mastery">
+                <div class="cq-card">
+                    <div class="cq-card-header cq-flex-between">
+                        <h2 class="cq-section-title" style="margin: 0; font-size: 1.15rem;">Language Mastery</h2>
+                        <span class="cq-pill">6 Tracks</span>
+                    </div>
+                    <div id="language-mastery-list">
+                        <div class="cq-empty">Loading mastery...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Earned Badges -->
+            <section id="section-badges" class="cq-section-block" data-nav-label="Badges">
+                <div class="cq-card">
+                    <div class="cq-card-header cq-flex-between">
+                        <h2 class="cq-section-title" style="margin: 0; font-size: 1.15rem;">Earned Badges</h2>
+                        <span class="cq-pill" id="badges-count-pill">0 badges</span>
+                    </div>
+                    <div id="badges-grid" class="cq-grid-2">
+                        <div class="cq-empty" style="grid-column: 1 / -1;">Loading badges...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Published Community Contributions -->
+            <section id="section-contributions" class="cq-section-block" data-nav-label="Contributions" hidden>
+                <div id="contributions-card" class="cq-card">
+                    <div class="cq-card-header cq-flex-between">
+                        <div class="cq-row" style="gap: 0.5rem; align-items: center;">
+                            <h2 class="cq-section-title" style="margin: 0; font-size: 1.15rem;">Published Community Contributions</h2>
+                            <span id="contributions-count-pill" class="cq-pill hidden">0</span>
+                        </div>
+                        <div class="cq-row" style="gap: 0.5rem;">
+                            <a href="/blogs" class="cq-btn cq-btn-ghost cq-btn-sm">All Blogs</a>
+                            <a href="/quizzes" class="cq-btn cq-btn-ghost cq-btn-sm">All Quizzes</a>
+                        </div>
+                    </div>
+                    <div id="contributions-list" class="cq-grid-2"></div>
+                    <div id="contributions-toggle-wrap" class="hidden" style="margin-top: 1rem; text-align: center;">
+                        <button type="button" id="contributions-toggle-btn" class="cq-btn cq-btn-secondary cq-btn-sm">Show all</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/js/appShell.js"></script>
+    <script src="/js/public-profile.js"></script>
+</body>
+</html>

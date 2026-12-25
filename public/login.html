@@ -1,66 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Code Quest - Login/Register</title>
-    <link rel="stylesheet" href="./css/reset.css" />
-    <link rel="stylesheet" href="./css/layout.css" />
-    <link rel="stylesheet" href="./css/variables.css" />
-    <link rel="stylesheet" href="./css/login.css">
+    <title>Login — Code Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/design-system.css" />
 </head>
-
 <body>
-    <button id="theme-toggle" class="theme-toggle">🌙</button>
+    <header id="cq-navbar"></header>
 
-    <div class="container" id="container">
-        <div class="forms-wrapper">
-            <!-- Register Form -->
-            <div class="form-panel" id="register-panel">
-                <h2>Register</h2>
-                <form id="auth-form-register">
-                    <input type="email" name="email" placeholder="Email" required />
-                    <input type="password" name="password" placeholder="Password" required />
-                    <div class="form-buttons-wrapper">
-                        <button type="submit">Register</button>
-                    </div>
-                    <div class="mobile-register-actions">
-                        <p class="mobile-text">Already have an account? Log in to continue your adventure.</p>
-                        <button type="button" class="mobile-toggle" id="switch-to-login">Sign In</button>
-                    </div>
-                    <div id="message-register"></div>
-                </form>
-            </div>
+    <main class="cq-page">
+        <div class="cq-container" style="max-width: 480px;">
+            <div id="already-signed-in" class="cq-alert cq-alert-success hidden" style="margin-bottom: 1rem;" role="status" aria-live="polite"></div>
 
-            <!-- Login Form -->
-            <div class="form-panel" id="login-panel">
-                <h2>Login</h2>
-                <form id="auth-form-login">
-                    <input type="email" name="email" placeholder="Email" required />
-                    <input type="password" name="password" placeholder="Password" required />
-                    <div class="form-buttons-wrapper">
-                        <button type="submit">Login</button>
+            <div class="cq-card" style="padding: 2rem;">
+                <div style="margin-bottom: 1.5rem;">
+                    <span class="cq-badge cq-badge-accent" id="auth-header-badge"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="3" y1="19" x2="5" y2="21"/></svg></span> Welcome Back</span>
+                    <h1 id="auth-heading" style="margin: 0.6rem 0 0.25rem; font-size: 1.65rem; font-weight: 800;">Sign in to Code Quest</h1>
+                    <p class="cq-muted" id="auth-subtitle" style="margin: 0; font-size: 0.92rem;">Use your email or username to resume your streak and quests.</p>
+                </div>
+
+                <form id="login-form" novalidate>
+                    <div class="cq-field">
+                        <label class="cq-label" for="login-identifier">Email or Username</label>
+                        <input
+                            class="cq-input"
+                            id="login-identifier"
+                            name="identifier"
+                            type="text"
+                            autocomplete="username"
+                            placeholder="coder@example.com or alex_dev"
+                            required
+                        />
                     </div>
-                    <div class="mobile-login-actions">
-                        <p class="mobile-text">New to Code Quest? Register now and begin your journey!</p>
-                        <button type="button" class="mobile-toggle" id="switch-to-register">Sign Up</button>
+
+                    <div class="cq-field">
+                        <label class="cq-label" for="login-password">Password</label>
+                        <div style="position: relative; display: flex; align-items: center;">
+                            <input
+                                class="cq-input"
+                                id="login-password"
+                                name="password"
+                                type="password"
+                                autocomplete="current-password"
+                                placeholder="••••••••"
+                                style="padding-right: 4.5rem;"
+                                required
+                            />
+                            <button
+                                type="button"
+                                class="cq-btn cq-btn-ghost cq-btn-sm"
+                                data-toggle-password="login-password"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                                style="position: absolute; right: 0.35rem;"
+                            >Show</button>
+                        </div>
                     </div>
-                    <div id="message-login"></div>
+
+                    <div style="text-align: right; margin-bottom: 0.85rem;">
+                        <button type="button" id="show-forgot-btn" class="cq-btn cq-btn-ghost cq-btn-sm">Forgot password?</button>
+                    </div>
+
+                    <div id="auth-error" class="cq-alert cq-alert-danger hidden" style="margin-bottom: 1rem;" role="alert" aria-live="polite"></div>
+
+                    <button type="submit" class="cq-btn cq-btn-primary" id="auth-submit-btn" style="width: 100%;">
+                        Login to Arena
+                    </button>
                 </form>
+
+                <div id="forgot-password-panel" class="hidden">
+                    <form id="forgot-password-form" novalidate>
+                        <div class="cq-field">
+                            <label class="cq-label" for="forgot-email">Account Email</label>
+                            <input
+                                class="cq-input"
+                                id="forgot-email"
+                                name="email"
+                                type="email"
+                                autocomplete="email"
+                                placeholder="coder@example.com"
+                                required
+                            />
+                        </div>
+                        <div id="forgot-status" class="cq-alert hidden" style="margin-bottom: 1rem;" role="alert" aria-live="polite"></div>
+                        <button type="submit" class="cq-btn cq-btn-primary" id="forgot-submit-btn" style="width: 100%;">
+                            Send Reset Instructions
+                        </button>
+                        <div style="margin-top: 0.85rem; text-align: center;">
+                            <button type="button" id="back-to-login-btn" class="cq-btn cq-btn-ghost cq-btn-sm"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span> Back to Sign In</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="reset-password-panel" class="hidden">
+                    <form id="reset-password-form" novalidate>
+                        <div class="cq-field">
+                            <label class="cq-label" for="reset-token">Reset Token</label>
+                            <input
+                                class="cq-input"
+                                id="reset-token"
+                                name="token"
+                                type="text"
+                                placeholder="Paste your reset token"
+                                required
+                            />
+                        </div>
+                        <div class="cq-field">
+                            <label class="cq-label" for="reset-new-password">New Password</label>
+                            <div style="position: relative; display: flex; align-items: center;">
+                                <input
+                                    class="cq-input"
+                                    id="reset-new-password"
+                                    name="newPassword"
+                                    type="password"
+                                    autocomplete="new-password"
+                                    minlength="6"
+                                    placeholder="At least 6 characters"
+                                    style="padding-right: 4.5rem;"
+                                    required
+                                />
+                                <button
+                                    type="button"
+                                    class="cq-btn cq-btn-ghost cq-btn-sm"
+                                    data-toggle-password="reset-new-password"
+                                    aria-label="Show password"
+                                    aria-pressed="false"
+                                    style="position: absolute; right: 0.35rem;"
+                                >Show</button>
+                            </div>
+                        </div>
+                        <div id="reset-status" class="cq-alert hidden" style="margin-bottom: 1rem;" role="alert" aria-live="polite"></div>
+                        <button type="submit" class="cq-btn cq-btn-primary" id="reset-submit-btn" style="width: 100%;">
+                            Reset Password
+                        </button>
+                        <div style="margin-top: 0.85rem; text-align: center;">
+                            <button type="button" id="back-to-login-from-reset-btn" class="cq-btn cq-btn-ghost cq-btn-sm"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span> Back to Sign In</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="auth-switch-footer" style="margin-top: 1.35rem; padding-top: 1rem; border-top: 1px solid var(--cq-border); text-align: center;">
+                    <span class="cq-muted" style="font-size: 0.9rem;">New to Code Quest?</span>
+                    <a href="/register" id="switch-auth-link" style="font-weight: 700; color: var(--cq-accent); margin-left: 0.35rem;">Create an account <span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+                </div>
             </div>
         </div>
+    </main>
 
-        <!-- Sliding Promo Panel -->
-        <div class="promo-slider" id="slider">
-            <h1>🧙 Welcome to Code Quest!</h1>
-            <p id="promo-text">New to Code Quest? Register now and begin your journey!</p>
-            <button onclick="toggleSlide()" id="toggle-button">Register</button>
-        </div>
-    </div>
-
-    <script src="./js/login.js"></script>
-    <script src="./js/theme.js"></script>
+    <script src="/js/appShell.js"></script>
+    <script src="/js/login.js"></script>
 </body>
-
 </html>

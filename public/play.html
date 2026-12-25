@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Play Arena — Code Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/vendor/prismjs/themes/prism-tomorrow.min.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/design-system.css" />
+</head>
+<body>
+    <header id="cq-navbar"></header>
+
+    <main class="cq-page">
+        <div class="cq-container cq-stack" style="gap: 1.5rem;">
+            <!-- View 1: Skill Tree & Track Selector -->
+            <section id="view-skill-tree" class="cq-section-stack" style="gap: 1.25rem;">
+                <section id="section-play-start" class="cq-section-block cq-stack" style="gap: 0.75rem;">
+                    <div class="cq-flex-between">
+                        <div>
+                            <span class="cq-badge cq-badge-accent"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span> Skill Tree</span>
+                            <h1 class="cq-section-title" style="margin: 0.4rem 0 0.2rem; font-size: 1.75rem;">Choose Your Coding Quest</h1>
+                            <p class="cq-muted" style="margin: 0;">Select a language track, topic node, tier, and difficulty to enter the arena.</p>
+                        </div>
+                        <div class="cq-row">
+                            <a href="/review" class="cq-btn cq-btn-secondary cq-btn-sm" id="skill-review-link">
+                                <span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
+                                <span>Review Deck (<span id="skill-due-count">0</span> due)</span>
+                            </a>
+                            <a href="/daily" class="cq-btn cq-btn-ghost cq-btn-sm"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span> Daily Quest</a>
+                        </div>
+                    </div>
+
+                    <div id="play-resume-banner" class="cq-card cq-resume-banner hidden"></div>
+                    <div id="play-onboarding-card" class="cq-card cq-onboarding-card hidden"></div>
+                </section>
+
+                <section id="section-play-diagnostic" class="cq-section-block hidden">
+                    <div id="play-diagnostic-card" class="cq-card cq-diagnostic-card hidden"></div>
+                </section>
+
+                <!-- 6 Language Cards -->
+                <section id="section-play-tracks" class="cq-section-block">
+                    <div class="cq-section-header">
+                        <div class="cq-section-header-text">
+                            <h2 class="cq-section-title">Language Tracks</h2>
+                            <p class="cq-section-subtitle">Choose a programming language and team up with its mentor.</p>
+                        </div>
+                    </div>
+                    <div class="cq-grid-3" id="language-cards-grid">
+                        <div class="cq-card" style="grid-column: 1 / -1; text-align: center;">
+                            <span class="cq-spinner"></span>
+                            <span class="cq-muted" style="margin-left: 0.5rem;">Loading tracks...</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Topic Skill Tree & Round Config -->
+                <section id="section-play-tree" class="cq-section-block">
+                    <div class="cq-card cq-stack" id="topic-config-card" style="gap: 1.25rem;">
+                        <div class="cq-flex-between">
+                            <div>
+                                <h2 style="margin: 0; font-size: 1.2rem; font-weight: 800;">
+                                    <span id="selected-lang-title">Python</span> Topic Skill Tree
+                                </h2>
+                                <p class="cq-muted" id="skill-tree-subtitle" style="margin: 0.2rem 0 0; font-size: 0.88rem;">
+                                    Solve 5 challenges in a topic to master its node and earn the Topic Master badge.
+                                </p>
+                            </div>
+                            <div class="cq-row" style="gap: 0.5rem;">
+                                <span class="cq-hud-hearts-wrap" id="skill-hearts-wrap">
+                                    <span class="cq-pill" id="skill-hearts-pill"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span> <span>5/5</span></span>
+                                    <span class="cq-heart-timer-badge" id="skill-heart-timer" hidden></span>
+                                </span>
+                                <span class="cq-badge" id="selected-cell-count" hidden>0 quests</span>
+                                <span class="cq-badge cq-badge-accent" id="selected-lang-stats">0 XP • 0 Solved</span>
+                            </div>
+                        </div>
+
+                        <div id="skill-zero-hearts-alert" class="cq-alert cq-alert-warn hidden">
+                            <div class="cq-flex-between" style="gap: 0.75rem; flex-wrap: wrap;">
+                                <div>
+                                    <strong>0 Hearts Remaining!</strong>
+                                    <span id="skill-zero-hearts-msg">Wait for your next heart refill or switch to Practice Mode (0 hearts lost).</span>
+                                </div>
+                                <button type="button" class="cq-btn cq-btn-secondary cq-btn-sm" id="skill-switch-practice-btn">
+                                    <span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span> Switch to Practice Mode
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="cq-skill-tree" id="topic-nodes-grid"></div>
+
+                        <div class="cq-grid-3" style="align-items: end; padding-top: 0.5rem; border-top: 1px solid var(--cq-border);">
+                            <div class="cq-field" style="margin-bottom: 0;">
+                                <label class="cq-label" for="tier-select">Tier</label>
+                                <select class="cq-select" id="tier-select">
+                                    <option value="Basic">Basic</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                    <option value="Advanced">Advanced</option>
+                                </select>
+                            </div>
+                            <div class="cq-field" style="margin-bottom: 0;">
+                                <label class="cq-label" for="diff-select">Difficulty</label>
+                                <select class="cq-select" id="diff-select">
+                                    <option value="Easy">Easy</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Hard">Hard</option>
+                                </select>
+                            </div>
+                            <div class="cq-row" style="justify-content: flex-end; gap: 0.65rem;">
+                                <label class="cq-pill" style="cursor: pointer;">
+                                    <input type="checkbox" id="practice-mode-toggle" />
+                                    <span>Practice (0 hearts lost)</span>
+                                </label>
+                                <button type="button" class="cq-btn cq-btn-primary" id="start-quest-btn">
+                                    <span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="3" y1="19" x2="5" y2="21"/></svg></span> <span>Start Quest</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- View 2: RPG Quest Arena -->
+            <section id="view-arena" class="cq-stack hidden" style="gap: 1.15rem;">
+                <!-- Arena HUD -->
+                <div class="cq-hud-bar">
+                    <div class="cq-row" style="gap: 0.55rem;">
+                        <button type="button" class="cq-btn cq-btn-ghost cq-btn-sm" id="back-to-tree-btn"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span> Skill Tree</button>
+                        <span class="cq-hud-hearts-wrap" id="arena-hearts">
+                            <span class="cq-pill" id="arena-hearts-pill"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span> <span>5/5</span></span>
+                            <span class="cq-heart-timer-badge" id="arena-heart-timer" hidden></span>
+                        </span>
+                        <span class="cq-pill" id="arena-combo-pill"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span> <span>0x Combo</span></span>
+                        <span class="cq-pill" id="arena-xp-pill"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> <span>0 XP • Apprentice Coder</span></span>
+                    </div>
+                    <div class="cq-row" style="gap: 0.5rem;">
+                        <span class="cq-badge cq-badge-warn hidden" id="arena-review-pill"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span> Review Challenge</span>
+                        <span class="cq-badge cq-badge-accent" id="arena-progress-text">1 / 8</span>
+                        <button type="button" class="cq-btn cq-btn-secondary cq-btn-sm" id="arena-hint-btn"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg></span> <span>Hint</span></button>
+                        <button type="button" class="cq-btn cq-btn-secondary cq-btn-sm" id="arena-bookmark-btn"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> <span>Bookmark</span></button>
+                    </div>
+                    <div class="cq-progress-track">
+                        <div class="cq-progress-fill" id="arena-progress-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Zero Hearts Warning -->
+                <div id="arena-zero-hearts-alert" class="cq-alert cq-alert-warn hidden">
+                    <div class="cq-flex-between" style="gap: 0.75rem; flex-wrap: wrap;">
+                        <div>
+                            <strong>Out of Hearts!</strong>
+                            <span id="arena-zero-hearts-msg">Hearts regenerate every 30 minutes, or you can practice freely in <a href="/review" style="text-decoration: underline; font-weight: 700;">Review Deck</a> or Practice Mode.</span>
+                        </div>
+                        <button type="button" class="cq-btn cq-btn-secondary cq-btn-sm" id="arena-switch-practice-btn">
+                            <span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span> Switch to Practice Mode
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NPC Mentor Stage -->
+                <div class="cq-npc-stage is-asking" id="arena-npc-banner">
+                    <div class="cq-npc-portrait-wrap is-asking" id="npc-portrait-wrap">
+                        <img class="cq-npc-portrait-img" id="npc-avatar" src="/npcs/python_blinka.svg" alt="Blinka — Python &amp; CircuitPython Mentor" />
+                        <span class="cq-npc-lang-pill" id="npc-lang-pill">Python</span>
+                    </div>
+                    <div class="cq-npc-speech-bubble">
+                        <div class="cq-npc-speaker-row">
+                            <strong id="npc-name">Blinka</strong>
+                            <span class="cq-muted" id="npc-title" style="font-size: 0.82rem;">Python &amp; CircuitPython Mentor</span>
+                            <span class="cq-badge" id="arena-meta-badge">Python • Fundamentals</span>
+                            <span class="cq-npc-reaction-pill" id="npc-reaction-pill"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> New Trial</span>
+                        </div>
+                        <p class="cq-npc-dialogue-text" id="arena-story">Prepare yourself for the next coding trial.</p>
+                    </div>
+                </div>
+
+                <!-- Challenge Card -->
+                <div class="cq-card" id="arena-challenge-card">
+                    <div class="cq-card-header">
+                        <div class="cq-row" style="gap: 0.45rem;">
+                            <span class="cq-badge cq-badge-accent" id="challenge-type-badge">MCQ</span>
+                            <span class="cq-badge" id="challenge-diff-badge">Easy</span>
+                        </div>
+                        <span class="cq-muted" style="font-size: 0.84rem;" id="challenge-topic-label">Fundamentals</span>
+                    </div>
+
+                    <div id="arena-hint-box" class="cq-alert cq-alert-warn hidden" style="margin-bottom: 1rem;"></div>
+
+                    <div id="challenge-body"></div>
+
+                    <!-- Post-Answer Learning Drawer -->
+                    <div id="explanation-drawer" class="cq-explanation-drawer hidden"></div>
+                </div>
+            </section>
+
+            <!-- View 3: Round Summary -->
+            <section id="view-summary" class="cq-card hidden" style="max-width: 720px; margin: 0 auto; text-align: center; padding: 2.25rem;">
+                <span class="cq-badge cq-badge-success"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span> Quest Complete</span>
+                <h2 style="margin: 0.75rem 0 0.35rem; font-size: 1.8rem; font-weight: 800;">Round Summary</h2>
+                <p class="cq-muted" id="summary-subtitle" style="margin: 0 0 1.25rem;">Great work in the arena!</p>
+                <div id="summary-npc-stage" class="cq-npc-stage is-happy" style="text-align: left; margin-bottom: 1.35rem;"></div>
+                <div class="cq-grid-3" id="summary-stats" style="margin-bottom: 1.5rem;"></div>
+                <div class="cq-row" style="justify-content: center;">
+                    <button type="button" class="cq-btn cq-btn-primary" id="summary-replay-btn"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="3" y1="19" x2="5" y2="21"/></svg></span> <span>Play Another Round</span></button>
+                    <a href="/review" class="cq-btn cq-btn-secondary"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span> Open Review Deck</a>
+                    <button type="button" class="cq-btn cq-btn-ghost" id="summary-tree-btn"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span> <span>Skill Tree</span></button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/vendor/prismjs/components/prism-core.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-markup.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-css.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-clike.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-javascript.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-typescript.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-java.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-c.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-cpp.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-python.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-sql.min.js"></script>
+    <script src="/vendor/sortablejs/Sortable.min.js"></script>
+    <script src="/js/appShell.js"></script>
+    <script src="/js/play.js"></script>
+</body>
+</html>

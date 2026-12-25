@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Review Deck — Code Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/vendor/prismjs/themes/prism-tomorrow.min.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/design-system.css" />
+</head>
+<body>
+    <header id="cq-navbar"></header>
+
+    <main class="cq-page">
+        <div class="cq-container cq-stack" style="gap: 1.5rem;">
+            <div class="cq-flex-between">
+                <div>
+                    <span class="cq-badge cq-badge-accent"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span> Spaced Repetition</span>
+                    <h1 class="cq-section-title" style="margin: 0.4rem 0 0.2rem; font-size: 1.75rem;">Review Deck &amp; Flashcards</h1>
+                    <p class="cq-muted" style="margin: 0;">Revisit failed or due challenges in practice mode (zero hearts lost) or flip through bookmarked flashcards.</p>
+                    <p id="review-deck-summary" class="cq-muted" style="margin: 0.35rem 0 0; font-size: 0.88rem; font-weight: 600;"></p>
+                </div>
+                <a href="/play" class="cq-btn cq-btn-secondary cq-btn-sm"><span class="cq-icon cq-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="3" y1="19" x2="5" y2="21"/></svg></span> Back to Arena</a>
+            </div>
+
+            <!-- Stats Strip -->
+            <div class="cq-grid-auto" id="review-stats-grid">
+                <div class="cq-card"><span class="cq-muted">Due Now</span><div id="stat-due" style="font-size:1.5rem; font-weight:800;">0</div></div>
+                <div class="cq-card"><span class="cq-muted">Failed</span><div id="stat-failed" style="font-size:1.5rem; font-weight:800; color:var(--cq-danger);">0</div></div>
+                <div class="cq-card"><span class="cq-muted">Learning</span><div id="stat-learning" style="font-size:1.5rem; font-weight:800; color:var(--cq-warn);">0</div></div>
+                <div class="cq-card"><span class="cq-muted">Mastered</span><div id="stat-mastered" style="font-size:1.5rem; font-weight:800; color:var(--cq-success);">0</div></div>
+                <div class="cq-card"><span class="cq-muted">Bookmarked</span><div id="stat-bookmarked" style="font-size:1.5rem; font-weight:800; color:var(--cq-accent);">0</div></div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="cq-flex-between">
+                <div class="cq-tabs" role="tablist" aria-label="Review sections">
+                    <button type="button" id="review-tab-practice" class="cq-tab active" data-tab="practice" role="tab" aria-selected="true" aria-controls="panel-practice">Practice Due &amp; Failed</button>
+                    <button type="button" id="review-tab-bookmarks" class="cq-tab" data-tab="bookmarks" role="tab" aria-selected="false" aria-controls="panel-bookmarks">Bookmarked Flashcards</button>
+                </div>
+                <div class="cq-row" id="practice-controls" style="gap: 0.5rem; flex-wrap: wrap;">
+                    <select class="cq-select" id="practice-lang-filter" style="width: auto;" aria-label="Filter review items by language">
+                        <option value="">All Languages</option>
+                    </select>
+                    <select class="cq-select" id="review-filter-select" style="width: auto;" aria-label="Filter review items by status">
+                        <option value="all">All Review Items</option>
+                        <option value="due">Due Now Only</option>
+                        <option value="failed">Failed Only</option>
+                    </select>
+                </div>
+                <div class="cq-row hidden" id="bookmark-controls" style="gap: 0.5rem; flex-wrap: wrap;">
+                    <select class="cq-select" id="bookmark-lang-filter" style="width: auto;" aria-label="Filter bookmarks by language">
+                        <option value="">All Languages</option>
+                    </select>
+                    <select class="cq-select" id="bookmark-folder-filter" style="width: auto;" aria-label="Filter bookmarks by folder">
+                        <option value="">All Folders</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Practice Panel -->
+            <section id="panel-practice" class="cq-stack" role="tabpanel" aria-labelledby="review-tab-practice"></section>
+
+            <!-- Bookmarks Flashcards Panel -->
+            <section id="panel-bookmarks" class="cq-grid-2 hidden" role="tabpanel" aria-labelledby="review-tab-bookmarks"></section>
+        </div>
+    </main>
+
+    <script src="/vendor/prismjs/components/prism-core.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-markup.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-css.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-clike.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-javascript.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-typescript.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-java.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-c.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-cpp.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-python.min.js"></script>
+    <script src="/vendor/prismjs/components/prism-sql.min.js"></script>
+    <script src="/vendor/sortablejs/Sortable.min.js"></script>
+    <script src="/js/appShell.js"></script>
+    <script src="/js/review.js"></script>
+</body>
+</html>
