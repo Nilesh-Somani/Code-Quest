@@ -16,7 +16,7 @@ jobs:
   ping-health:
     name: Ping Render & MongoDB Health
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - name: Ping /health endpoint
         run: |
